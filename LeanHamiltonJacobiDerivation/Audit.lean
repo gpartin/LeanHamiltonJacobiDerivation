@@ -1,5 +1,6 @@
 import LeanHamiltonJacobiDerivation.NativeCharacteristic
 import LeanHamiltonJacobiDerivation.UniformPhase
+import LeanHamiltonJacobiDerivation.LiveChiBackground
 
 #print axioms LeanHamiltonJacobi.native_rate_squared_nonnegative
 #print axioms LeanHamiltonJacobi.native_characteristic_error
@@ -8,3 +9,7 @@ import LeanHamiltonJacobiDerivation.UniformPhase
 #print axioms LeanHamiltonJacobi.vacuum_phase_mass_is_native
 #print axioms LeanHamiltonJacobi.vacuum_centered_phase
 #print axioms LeanHamiltonJacobi.vacuum_phase_time_limit
+#print axioms LeanHamiltonJacobi.chiOnly_area_zero
+#print axioms LeanHamiltonJacobi.chiOnly_matter_gradient_zero
+#print axioms LeanHamiltonJacobi.chiOnly_next_matter_zero
+#print axioms LeanHamiltonJacobi.chiOnly_native_step
