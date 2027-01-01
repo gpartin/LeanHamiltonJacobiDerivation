@@ -1,0 +1,34 @@
+# Hamilton–Jacobi derivation plan
+
+## Finish line and red-team preflight
+
+Requested finish line: starting with the unchanged canonical V3.7 action and centered two-field update, derive an eikonal/Hamilton–Jacobi phase relation for a controlled slowly varying background in the long-wave limit. State precisely which wave branch, observer scale, and approximation are proved. A phase equation on a uniform background is an intermediate result.
+
+Pass gates: (1) exact action-to-symbol handoff; (2) controlled long-wave symbol; (3) an exact or rigorously approximated live occupied background with a variable coefficient; (4) a phase expansion of the native tangent with a uniform residual bound; (5) a continuum characteristic equation whose coefficients are inherited from the action; (6) a characteristic-flow theorem and a sector-specific red-team audit. A full physical-geodesic claim additionally needs an operational clock and ruler and a packet-propagation theorem.
+
+Disallowed mechanisms: supplying an arbitrary refractive index, continuum metric, mass profile, ray force, WKB dispersion, or background that does not satisfy the native dynamics; asserting a varying-background law from homogeneous frozen coefficients; treating a formal leading-order cancellation as convergence of exact solutions.
+
+Planned mechanisms: reuse C19Core's native C19 symbol and occupied exact histories; derive local tangent coefficients from the same action; quantify slow variation and phase residuals; compare the resulting principal symbol with the target equation only at the end.
+
+Claim boundary: a conditional phase law does not prove wave-packet motion, source formation, empirical gravity, or geodesics. Record any failed gate without changing the action or relabeling the result.
+
+## Provider map
+
+- C19Core, pinned in `lakefile.toml`: native action, C19 stencil and second moment, coupled update, exact occupied periodic histories, and long-wave estimates. Confirm exact declarations in a compiled consumer before claiming reuse.
+- LeanMetricDerivation `LeanMetric.Optical`/`OpticalBridge`: homogeneous occupied characteristic polynomial and local optical tensor under stated inputs. Comparison/provider candidate, not a proof for a variable live background.
+- LeanDiracDerivation: free linearized massive branch and native mass shell. Comparison/provider candidate for a separate massive phase gate; do not silently import a different Core pin.
+- Historical `LfmPaper45/Derivations/Gov01EikonalRayAlgebra.lean`: inspect as a versioned older calculation only. It does not establish this V3.7 result.
+- Pinned Mathlib and reviewed LeanPool/TauCeti sources: inspect actual declarations and assumptions through C19Workspace discovery before any import.
+
+## Stages
+
+1. **Native symbol.** Apply the current C19Core theorem to obtain the exact spatial Fourier stiffness and its derived isotropic second moment. Verify an actual consumer import.
+2. **Uniform phase gate.** Derive the native centered dispersion relation for a specified exact occupied history; prove its resolved long-wave phase equation with explicit time and lattice scales.
+3. **Variable background gate.** Obtain a live, spatially varying Ψ–χ history or a controlled family of exact histories and the corresponding two-field tangent. Record which coefficients truly vary and a nontrivial witness.
+4. **Eikonal residual.** Insert an amplitude-phase perturbation into that tangent and bound the remainder as wavelength and background-variation scales separate. Prove the leading characteristic equation only when the residual tends to zero.
+5. **Hamilton–Jacobi and rays.** State the resulting Hamiltonian without fitted coefficients, derive the phase law and its characteristic equations, and check agreement with the already derived homogeneous branch.
+6. **Interpretation and audit.** Compare massless and massive sectors only where justified. Red team all assumptions, theorem statements, imported facts, and scope; verify every Lean module and dependency audit before publication or LeanPool preparation.
+
+## Current status
+
+Repository setup is in progress. No stage is marked passed until its actual Lean theorem and independent audit compile under the pinned environment.
