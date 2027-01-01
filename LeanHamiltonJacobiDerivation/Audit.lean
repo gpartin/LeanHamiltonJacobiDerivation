@@ -1,0 +1,10 @@
+import LeanHamiltonJacobiDerivation.NativeCharacteristic
+import LeanHamiltonJacobiDerivation.UniformPhase
+
+#print axioms LeanHamiltonJacobi.native_rate_squared_nonnegative
+#print axioms LeanHamiltonJacobi.native_characteristic_error
+#print axioms LeanHamiltonJacobi.native_axis_second_moment
+#print axioms LeanHamiltonJacobi.native_rate_is_action_hessian
+#print axioms LeanHamiltonJacobi.vacuum_phase_mass_is_native
+#print axioms LeanHamiltonJacobi.vacuum_centered_phase
+#print axioms LeanHamiltonJacobi.vacuum_phase_time_limit
