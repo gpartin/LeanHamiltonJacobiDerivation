@@ -10,6 +10,7 @@ estimate. It does not assert a Hamilton–Jacobi law for a varying background.
 namespace LeanHamiltonJacobi
 
 open LeanDirac
+noncomputable section
 
 /-- The vacuum branch's squared native rate, retaining the action's rest gap. -/
 def nativeRateSquared (k : LatticeMomentum) : ℝ :=
