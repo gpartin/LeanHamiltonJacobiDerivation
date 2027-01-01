@@ -38,4 +38,5 @@ theorem native_axis_second_moment (a b : Fin 3) :
     c19SecondMoment a b = if a = b then 12 else 0 :=
   c19_second_moment_isotropic a b
 
+end
 end LeanHamiltonJacobi
