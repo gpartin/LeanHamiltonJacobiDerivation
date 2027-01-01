@@ -15,6 +15,11 @@ open LeanDirac Filter Topology
 
 noncomputable section
 
+/-- Identify the named native rate with the action-Hessian mode square,
+without supplying a second dispersion relation. -/
+theorem native_rate_is_action_hessian (k : LatticeMomentum) :
+    nativeRateSquared k = uniformVacuumModalSquare chi0 k := rfl
+
 /-- The native vacuum action fixes the nonnegative rest-frequency scale. -/
 theorem vacuum_phase_mass_is_native :
     (0 : ℝ) ≤ chi0 ∧ chi0 ^ 2 = chi0 ^ 2 ∧
