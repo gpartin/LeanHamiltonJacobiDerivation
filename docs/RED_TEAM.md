@@ -1,6 +1,6 @@
 # Top-down red-team review
 
-Reviewed owner main `d8590f8`, the occupied research branch through `6e2bd0f`, and the hosted build and axiom audit receipts cited below. The weak-scale family at `0f8c880` remains pending verification.
+Reviewed owner main `d8590f8`, the occupied research branch through `d78211d`, and the hosted build and axiom audit receipts cited below. The weak-scale clock links remain pending verification.
 
 1. **Action connection.** `native_rate_is_action_hessian` identifies the named rate with the pinned Dirac action-Hessian mode square by definitional equality. The native mass is `chi0`, inherited from the canonical action; it is not a fitted Hamilton–Jacobi coefficient. The Dirac provider predates the newest Core revision, so its exact shared-action compatibility remains a tracked import assumption rather than a new proof in this repository.
 2. **Spatial approximation.** `native_characteristic_error` uses C19Core's fourth-order remainder theorem under an explicit small-momentum condition. It is a local resolved-symbol estimate, not convergence of a moving packet or a high-frequency eikonal limit.
@@ -45,5 +45,5 @@ The scoped theorems compile without new axioms. The **critical full-derivation g
 
 25. **Full operator drift.** `slow_cosine_connection_correction_tick_drift` passed at `6e2bd0f`, with an explicit neighbor-amplitude bound `U`. It bounds the change of the complete co-rotating C19 correction by `48·25·U/R` per native tick. The coefficient can accumulate an order-one change on the time scale `R`, and the theorem does not bound the evolving perturbation itself. The coupled energy, branch selection and continuum HJ gates remain open.
 
-26. **Weak-scale RCA.** A fixed-contrast profile does not by itself preserve a resolved long-wave perturbation through the time needed to cross the profile. The new prepared-profile draft reduces contrast as width grows, targeting a link bound of order `R⁻³` and phase accumulation of order `R⁻¹` over `R²` ticks. Its exact native update and all subsequent matter-rate/tangent estimates require separate hosted verification. This regime would support only a weak-field phase limit unless a further scaling and operational readout establish more.
+26. **Weak-scale RCA.** A fixed-contrast profile does not by itself preserve a resolved long-wave perturbation through the time needed to cross the profile. The new prepared profile reduces contrast as width grows. Its inverse-cubic χ link and radial bounds and exact occupied update passed at `d78211d`. The proposed phase accumulation of order `R⁻¹` over `R²` ticks still requires the matter-clock estimate; the coupled phase residual and stability remain unproved. This regime would support only a weak-field phase limit unless a further scaling and operational readout establish more.
 
