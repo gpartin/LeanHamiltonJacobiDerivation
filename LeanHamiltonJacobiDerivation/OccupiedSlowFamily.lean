@@ -12,6 +12,7 @@ has a nonzero contrast while its C19 link variation decreases with `R`.
 namespace LeanHamiltonJacobi
 
 open Stage1Native Stage1Native.SharedAction
+open LeanEinstein.V37WeakSourceBalance
 
 noncomputable section
 
@@ -62,7 +63,7 @@ theorem slow_cosine_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
     exact div_le_div_of_nonneg_right hrev hpos.le
   have hcos := h.trans hdiff
   have h4 : 0 ≤ (4 : ℝ) := by norm_num
-  convert div_le_div_of_nonneg_right hcos h4 using 1 <;> ring
+  convert div_le_div_of_nonneg_right hcos h4 using 1; ring
 
 theorem slow_cosine_radial_bound (R : ℝ) (hR : 1 ≤ R) (i : Site) :
     |radialLaplacian infiniteGeometry (slowCosineProfile R) i| ≤ 4 := by
