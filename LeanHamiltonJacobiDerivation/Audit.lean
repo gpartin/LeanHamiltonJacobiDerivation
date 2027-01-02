@@ -15,6 +15,7 @@ import LeanHamiltonJacobiDerivation.AlignedTransverseChannels
 import LeanHamiltonJacobiDerivation.CoupledTransverseSymbol
 import LeanHamiltonJacobiDerivation.LiveTransverseResidual
 import LeanHamiltonJacobiDerivation.RotatingSlowLinks
+import LeanHamiltonJacobiDerivation.SlowPopulationLinks
 
 #print axioms LeanHamiltonJacobi.native_rate_squared_nonnegative
 #print axioms LeanHamiltonJacobi.native_characteristic_error
@@ -70,6 +71,7 @@ import LeanHamiltonJacobiDerivation.RotatingSlowLinks
 #print axioms LeanHamiltonJacobi.native_phase_step_unit
 #print axioms LeanHamiltonJacobi.unit_phase_amplitude_link
 #print axioms LeanHamiltonJacobi.native_matter_clock_link
+#print axioms LeanHamiltonJacobi.fifth_power_link_bound
 #print axioms LeanHamiltonJacobi.supported_population_safe_band
 #print axioms LeanHamiltonJacobi.safe_band_exact_step
 #print axioms LeanHamiltonJacobi.slow_cosine_exact_occupied_step
