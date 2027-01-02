@@ -14,6 +14,7 @@ import LeanHamiltonJacobiDerivation.SlowProfileTransportResidual
 import LeanHamiltonJacobiDerivation.AlignedTransverseChannels
 import LeanHamiltonJacobiDerivation.CoupledTransverseSymbol
 import LeanHamiltonJacobiDerivation.LiveTransverseResidual
+import LeanHamiltonJacobiDerivation.RotatingSlowLinks
 
 #print axioms LeanHamiltonJacobi.native_rate_squared_nonnegative
 #print axioms LeanHamiltonJacobi.native_characteristic_error
@@ -61,6 +62,8 @@ import LeanHamiltonJacobiDerivation.LiveTransverseResidual
 #print axioms LeanHamiltonJacobi.live_transverse_area_residual
 #print axioms LeanHamiltonJacobi.live_spectral_product_residual_bound
 #print axioms LeanHamiltonJacobi.live_transverse_area_residual_bound
+#print axioms LeanHamiltonJacobi.slow_cosine_chi_clock_unit
+#print axioms LeanHamiltonJacobi.slow_cosine_live_chi_neighbor_bound
 #print axioms LeanHamiltonJacobi.supported_population_safe_band
 #print axioms LeanHamiltonJacobi.safe_band_exact_step
 #print axioms LeanHamiltonJacobi.slow_cosine_exact_occupied_step
