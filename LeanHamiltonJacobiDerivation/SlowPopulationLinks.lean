@@ -1,4 +1,4 @@
-import LeanHamiltonJacobiDerivation.OccupiedSlowFamily
+import LeanHamiltonJacobiDerivation.RotatingSlowLinks
 
 /-!
 # Neighbor control for action-balanced matter occupation
@@ -272,7 +272,7 @@ private theorem centered_rate_lower_on_occupied_band (k : ℝ)
     mul_nonneg (by linarith) (by linarith)
   have hform : Stage1Native.V2.centeredPhaseRateSq (1 / 19) k =
       k * (1 - k / 1444) := by
-    norm_num [Stage1Native.V2.centeredPhaseRateSq]
+    unfold Stage1Native.V2.centeredPhaseRateSq
     ring
   rw [hform]
   nlinarith
@@ -286,7 +286,7 @@ private theorem centered_rate_link_on_occupied_band (k l : ℝ)
       Stage1Native.V2.centeredPhaseRateSq (1 / 19) k -
         Stage1Native.V2.centeredPhaseRateSq (1 / 19) l =
         (k - l) * (1 - (k + l) / 1444) := by
-    norm_num [Stage1Native.V2.centeredPhaseRateSq]
+    unfold Stage1Native.V2.centeredPhaseRateSq
     ring
   have hfac0 : 0 ≤ 1 - (k + l) / 1444 := by
     nlinarith
@@ -341,6 +341,38 @@ theorem native_phase_step_link_on_occupied_band (k l : ℝ)
         |(Real.sqrt rk - Real.sqrt rl) / 19| := by rw [hre, him]
     _ ≤ |k - l| + |k - l| := add_le_add hreal himag
     _ = 2 * |k - l| := by ring
+
+/-- Adjacent action-selected matter clocks have controlled complex one-step
+phase variation on the exact live occupied cosine family. -/
+theorem slow_cosine_matter_phase_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
+    (i : Site) (d : C19Neighbor) :
+    ‖Stage1Native.V2.harmonicPhaseStep (1 / 19)
+        (slowCosineProfile R i ^ 2 +
+          supportedPopulation 100 (slowCosineProfile R) i) -
+      Stage1Native.V2.harmonicPhaseStep (1 / 19)
+        (slowCosineProfile R (infiniteGeometry.neighbor i d) ^ 2 +
+          supportedPopulation 100 (slowCosineProfile R)
+            (infiniteGeometry.neighbor i d))‖ ≤ 25 / R := by
+  let j := infiniteGeometry.neighbor i d
+  let k (x : Site) := slowCosineProfile R x ^ 2 +
+    supportedPopulation 100 (slowCosineProfile R) x
+  have hband (x : Site) : 421 ≤ k x ∧ k x ≤ 465 := by
+    obtain ⟨flo, fhi⟩ := slow_cosine_band R x
+    obtain ⟨qlo, qhi⟩ := supported_population_bounds
+      (slowCosineProfile R) (slow_cosine_band R)
+      (slow_cosine_radial_bound R hR) x
+    dsimp [k]
+    constructor <;> nlinarith
+  have hrate : |k i - k j| ≤ 25 / (2 * R) :=
+    slow_cosine_matter_rate_neighbor_bound R hR i d
+  change ‖Stage1Native.V2.harmonicPhaseStep (1 / 19) (k i) -
+    Stage1Native.V2.harmonicPhaseStep (1 / 19) (k j)‖ ≤ 25 / R
+  calc
+    _ ≤ 2 * |k i - k j| := native_phase_step_link_on_occupied_band
+      (k i) (k j) (hband i).1 (hband i).2 (hband j).1 (hband j).2
+    _ ≤ 2 * (25 / (2 * R)) :=
+      mul_le_mul_of_nonneg_left hrate (by norm_num)
+    _ = 25 / R := by ring
 
 end
 end LeanHamiltonJacobi
