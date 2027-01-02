@@ -74,7 +74,9 @@ The exact matter-carrier neighbor bound `(275n+3)/R` at native tick `n` passed b
 
 The connection-defect norm identity and finite-tick `25n/R` bound passed build and axiom audit on [run 53267776116](https://github.com/gpartin/LeanHamiltonJacobiDerivation/actions/runs/53267776116) at `0446b1e`. They retain their time growth. The next open implication is a controlled two-scale expansion of this exact connection inside the complete time-dependent two-field tangent, followed by branch stability and characteristic flow.
 
-`FrozenEigenbranches` is drafted as a separate local diagnostic. It solves the characteristic polynomial of the reciprocal two-channel symbol with its off-diagonal area coupling and applies the occupied diagonal-gap theorem to both branches. Its hosted proof audit is pending. A gap in this frozen matrix is not a time-uniform isolated band on the rotating live history.
+`FrozenEigenbranches` solves the characteristic polynomial of the reciprocal two-channel symbol with its off-diagonal area coupling and applies the occupied diagonal-gap theorem to both branches. Its build and axiom audit passed on [run 53268291839](https://github.com/gpartin/LeanHamiltonJacobiDerivation/actions/runs/53268291839) at `c221d66`. This is a local frozen diagnostic: its gap is not a time-uniform isolated band on the rotating live history.
+
+An exact four-link loop identity is also drafted for the clock-derived connection: neighboring phase comparisons telescope around a closed loop. This checks that the exposed phase factor is a pure site-clock comparison rather than an inserted independent gauge curvature. It awaits hosted Lean verification and does not eliminate the time-dependent phase gradient needed by Stage 4.
 
 The next Stage 4 implications are an occupation-amplitude link, a one-step complex phase bound from the proved rate link, insertion of both live links into the reciprocal area residual, and a stability estimate over the stated time and physical-scale regime. Stages 5 and 6 remain open. No pointwise frozen symbol or positive diagonal gap is being promoted into a live Hamilton–Jacobi law.
 

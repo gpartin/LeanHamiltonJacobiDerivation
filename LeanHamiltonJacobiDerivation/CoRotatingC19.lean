@@ -129,5 +129,48 @@ theorem slow_cosine_phase_connection_defect_bound
       mul_le_mul_of_nonneg_left hphase (Nat.cast_nonneg n)
     _ = 25 * (n : ℝ) / R := by ring
 
+/-- Consecutive phase comparisons telescope. This is an algebraic property
+of site clocks, and adds no independent curvature or gauge degree of freedom. -/
+theorem unit_phase_link_compose (zi zj zk : ℂ)
+    (hj : Complex.normSq zj = 1) :
+    (star zi * zj) * (star zj * zk) = star zi * zk := by
+  have hunit : zj * star zj = 1 := by
+    simpa [hj] using Complex.mul_conj zj
+  calc
+    _ = star zi * (zj * star zj) * zk := by ring
+    _ = star zi * zk := by rw [hunit, mul_one]
+
+/-- A four-link loop made solely from unit site-clock comparisons has
+trivial holonomy. This applies to a cube plaquette without assuming a new
+fundamental link field. -/
+theorem unit_phase_four_link_loop (zi zj zk zl : ℂ)
+    (hi : Complex.normSq zi = 1)
+    (hj : Complex.normSq zj = 1)
+    (hk : Complex.normSq zk = 1)
+    (hl : Complex.normSq zl = 1) :
+    (star zi * zj) * (star zj * zk) *
+      (star zk * zl) * (star zl * zi) = 1 := by
+  rw [unit_phase_link_compose zi zj zk hj,
+    unit_phase_link_compose zi zk zl hk,
+    unit_phase_link_compose zi zl zi hl]
+  simpa [mul_comm, hi] using Complex.mul_conj zi
+
+theorem slow_cosine_four_site_phase_loop
+    (R : ℝ) (hR : 1 ≤ R) (n : ℕ)
+    (i j k l : Site) :
+    (star (slowCosineMatterPhase R n i) *
+      slowCosineMatterPhase R n j) *
+    (star (slowCosineMatterPhase R n j) *
+      slowCosineMatterPhase R n k) *
+    (star (slowCosineMatterPhase R n k) *
+      slowCosineMatterPhase R n l) *
+    (star (slowCosineMatterPhase R n l) *
+      slowCosineMatterPhase R n i) = 1 := by
+  exact unit_phase_four_link_loop _ _ _ _
+    (slow_cosine_matter_phase_unit R hR n i)
+    (slow_cosine_matter_phase_unit R hR n j)
+    (slow_cosine_matter_phase_unit R hR n k)
+    (slow_cosine_matter_phase_unit R hR n l)
+
 end
 end LeanHamiltonJacobi
