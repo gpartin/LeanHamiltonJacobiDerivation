@@ -13,6 +13,7 @@ does not assert the existence or stability of a separated moving branch.
 namespace LeanHamiltonJacobi
 
 open Stage1Native Stage1Native.SharedAction
+open C19Core.CoarseGraining
 
 noncomputable section
 
