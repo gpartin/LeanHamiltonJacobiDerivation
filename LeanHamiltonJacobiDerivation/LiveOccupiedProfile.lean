@@ -65,7 +65,7 @@ theorem screened_body_uniform_small_source :
     ∃ δ ∈ Ioc (0 : ℝ) 1, ∀ N, 0 < N → N ≤ δ →
       ∃ r : Site → ℝ,
         (∀ i, |r i - 10| ≤ N) ∧
-        (∀ i, load 19
+        (∀ i, LeanEinstein.FlatClock.load 19
           (fun j => LeanEinstein.FlatClock.RunningBody.bath +
             LeanEinstein.V37EightSiteScreening.matter N j) r i = 0) := by
   obtain ⟨δ, hδ, hprofile⟩ := LeanEinstein.FlatClock.RunningBody.profile
