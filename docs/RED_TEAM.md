@@ -1,6 +1,6 @@
 # Top-down red-team review
 
-Reviewed owner main `d8590f8`, the occupied research branch through `e21e79a`, and the hosted build and axiom audit receipts cited below. The weak-scale long-time phase bound remains pending verification.
+Reviewed owner main `d8590f8`, the occupied research branch through `574c113`, and the hosted build and axiom audit receipts cited below. The weak-scale full spatial area bound remains pending verification.
 
 1. **Action connection.** `native_rate_is_action_hessian` identifies the named rate with the pinned Dirac action-Hessian mode square by definitional equality. The native mass is `chi0`, inherited from the canonical action; it is not a fitted Hamilton–Jacobi coefficient. The Dirac provider predates the newest Core revision, so its exact shared-action compatibility remains a tracked import assumption rather than a new proof in this repository.
 2. **Spatial approximation.** `native_characteristic_error` uses C19Core's fourth-order remainder theorem under an explicit small-momentum condition. It is a local resolved-symbol estimate, not convergence of a moving packet or a high-frequency eikonal limit.
@@ -47,5 +47,7 @@ The scoped theorems compile without new axioms. The **critical full-derivation g
 
 26. **Weak-scale RCA.** A fixed-contrast profile does not by itself preserve a resolved long-wave perturbation through the time needed to cross the profile. The new prepared profile reduces contrast as width grows. Its inverse-cubic χ link and radial bounds and exact occupied update passed at `d78211d`. The proposed phase accumulation of order `R⁻¹` over `R²` ticks requires a separate cumulative estimate; the coupled phase residual and stability remain unproved. This regime would support only a weak-field phase limit unless a further scaling and operational readout establish more.
 
-27. **Weak-scale clock.** The action-balanced Ψ occupation link, matter clock-rate link and complex centered phase-step link passed at `e21e79a`. Each changes by order `R⁻³` over a C19 neighbor on the prepared weak-scale family. The phase-step theorem is local in time; `n ≤ R²` accumulation is still to be checked. Neither theorem proves that a perturbation packet remains long-wave or that the coupled tangent has a stable selected branch.
+27. **Weak-scale clock.** The action-balanced Ψ occupation link, matter clock-rate link and complex centered phase-step link passed at `e21e79a`. Each changes by order `R⁻³` over a C19 neighbor on the prepared weak-scale family. The phase-step theorem is local in time; the separate `n ≤ R²` accumulation appears below. Neither theorem proves that a perturbation packet remains long-wave or that the coupled tangent has a stable selected branch.
+
+28. **Weak-scale phase accumulation.** The exact background Ψ clock phase differs by at most `25/R` across one native C19 link for `n ≤ R²`; build and axiom audit passed at `574c113`. This prevents the background-carrier link from becoming order one on the chosen slow interval. It does not control the evolution of a separate perturbation, its own phase, or its feedback on χ.
 

@@ -218,7 +218,7 @@ theorem slow_cosine_matter_rate_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
     _ ≤ 19 / (2 * R) + 3 / R := add_le_add hsq hq
     _ = 25 / (2 * R) := by ring
 
-private theorem sqrt_link_le_original_link {a b : ℝ}
+theorem sqrt_link_le_original_link {a b : ℝ}
     (ha : 1 ≤ a) (hb : 1 ≤ b) :
     |Real.sqrt a - Real.sqrt b| ≤ |a - b| := by
   have ha0 : 0 ≤ a := by linarith
