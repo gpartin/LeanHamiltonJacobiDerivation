@@ -64,7 +64,9 @@ A native complex one-step phase bound on the action-selected occupied rate band,
 
 For time intervals proportional to `R`, a naive `n/R` estimate stays order one. In that regime the phase shear is a candidate local eikonal momentum to retain in the principal symbol, not an error to suppress. Stage 4 must either specify a shorter observation regime or derive and control the resulting space-time phase gradient in the coupled tangent.
 
-A final draft combines the amplitude and phase-step estimates into an explicit exact matter-carrier neighbor bound `(275n+3)/R` at native tick `n`. It is a finite-tick bound only and awaits the prerequisite phase-step theorem and its own hosted audit.
+The exact matter-carrier neighbor bound `(275n+3)/R` at native tick `n` passed build and axiom audit on [run 53264780897](https://github.com/gpartin/LeanHamiltonJacobiDerivation/actions/runs/53264780897) at `931ef22`. It combines the verified amplitude and phase-step estimates. It is a finite-tick bound only; the linear time growth is part of the theorem, not an ignored remainder.
+
+`SlowLiveAreaResidual` is drafted as the next action-to-residual handoff: it inserts the exact rotating occupied Ψ and χ carrier links into the reciprocal C19 area-channel remainder, while retaining the finite-tick `n/R` factor and explicit perturbation-amplitude hypotheses. It awaits hosted verification and is a spatial part of Stage 4 only.
 
 The next Stage 4 implications are an occupation-amplitude link, a one-step complex phase bound from the proved rate link, insertion of both live links into the reciprocal area residual, and a stability estimate over the stated time and physical-scale regime. Stages 5 and 6 remain open. No pointwise frozen symbol or positive diagonal gap is being promoted into a live Hamilton–Jacobi law.
 
