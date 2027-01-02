@@ -110,6 +110,47 @@ theorem slow_cosine_radial_bound (R : ℝ) (hR : 1 ≤ R) (i : Site) :
   have hsmall : 1 / R ≤ 1 := (div_le_iff₀ hpos).2 (by linarith)
   linarith [slow_cosine_radial_decay R hR i]
 
+/-- In the exact population balance, the spatial χ spring contributes at
+most 1/R to the local occupation. The coefficient 12 is the native C19
+normalization, not an adjusted optical parameter. -/
+theorem slow_cosine_population_radial_correction (R : ℝ) (hR : 1 ≤ R)
+    (i : Site) :
+    |12 * radialLaplacian infiniteGeometry (slowCosineProfile R) i /
+        slowCosineProfile R i| ≤ 1 / R := by
+  have hRpos : 0 < R := by linarith
+  have hflo := (slow_cosine_band R i).1
+  have hfpos : 0 < slowCosineProfile R i := by linarith
+  have hlap := slow_cosine_radial_decay R hR i
+  have habs : |12 * radialLaplacian infiniteGeometry
+      (slowCosineProfile R) i / slowCosineProfile R i| =
+      12 * |radialLaplacian infiniteGeometry
+        (slowCosineProfile R) i| / slowCosineProfile R i := by
+    rw [abs_div, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 12),
+      abs_of_pos hfpos]
+  rw [habs]
+  apply (div_le_iff₀ hfpos).2
+  have hnum : 12 * |radialLaplacian infiniteGeometry
+      (slowCosineProfile R) i| ≤ 12 / R := by nlinarith [hlap]
+  have hden : 12 / R ≤ slowCosineProfile R i / R :=
+    div_le_div_of_nonneg_right (by linarith) hRpos.le
+  linarith
+
+/-- The exact occupied matter population differs from the local restoring
+well evaluation only by the controlled native radial response. -/
+theorem slow_cosine_population_local_well (R : ℝ) (hR : 1 ≤ R)
+    (i : Site) :
+    |supportedPopulation 100 (slowCosineProfile R) i -
+      (100 - 3 * (slowCosineProfile R i ^ 2 - 19 ^ 2) ^ 5 / 19 ^ 8)| ≤
+        1 / R := by
+  have heq : supportedPopulation 100 (slowCosineProfile R) i -
+      (100 - 3 * (slowCosineProfile R i ^ 2 - 19 ^ 2) ^ 5 / 19 ^ 8) =
+      -(12 * radialLaplacian infiniteGeometry (slowCosineProfile R) i /
+        slowCosineProfile R i) := by
+    unfold supportedPopulation
+    ring
+  rw [heq, abs_neg]
+  exact slow_cosine_population_radial_correction R hR i
+
 theorem slow_cosine_exact_occupied_step (R : ℝ) (hR : 1 ≤ R)
     (n : ℕ) :
     let f := slowCosineProfile R
