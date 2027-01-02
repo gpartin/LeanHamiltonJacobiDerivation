@@ -26,6 +26,13 @@ theorem slow_cosine_band (R : ℝ) (i : Site) :
   unfold slowCosineProfile
   constructor <;> linarith
 
+theorem slow_cosine_strictly_occupied (R : ℝ) (i : Site) :
+    18 < slowCosineProfile R i ∧ slowCosineProfile R i < 19 := by
+  have hlo := Real.neg_one_le_cos ((i 0 : ℝ) / R)
+  have hhi := Real.cos_le_one ((i 0 : ℝ) / R)
+  unfold slowCosineProfile
+  constructor <;> linarith
+
 private theorem axial_neighbor_jump (i : Site) (d : C19Neighbor) :
     |((infiniteGeometry.neighbor i d 0 : ℤ) : ℝ) - (i 0 : ℝ)| ≤ 1 := by
   have h : ((infiniteGeometry.neighbor i d 0 : ℤ) : ℝ) - (i 0 : ℝ) =
