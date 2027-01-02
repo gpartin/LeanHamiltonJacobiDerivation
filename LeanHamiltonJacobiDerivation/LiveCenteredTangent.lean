@@ -12,6 +12,7 @@ rule is reused from C19Core, rather than defining a separate evolution law.
 namespace LeanHamiltonJacobi
 
 open C19Core.CoarseGraining
+open LeanDirac
 
 noncomputable section
 
