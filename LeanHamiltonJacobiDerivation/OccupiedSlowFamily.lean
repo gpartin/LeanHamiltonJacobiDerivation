@@ -73,8 +73,12 @@ theorem slow_cosine_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
   have h4 : 0 ≤ (4 : ℝ) := by norm_num
   convert div_le_div_of_nonneg_right hcos h4 using 1; ring
 
-theorem slow_cosine_radial_bound (R : ℝ) (hR : 1 ≤ R) (i : Site) :
-    |radialLaplacian infiniteGeometry (slowCosineProfile R) i| ≤ 4 := by
+/-- The normalized C19 radial correction decays with the same scale as the
+actual cosine link variation. The earlier safety estimate had discarded
+this factor. -/
+theorem slow_cosine_radial_decay (R : ℝ) (hR : 1 ≤ R) (i : Site) :
+    |radialLaplacian infiniteGeometry (slowCosineProfile R) i| ≤ 1 / R := by
+  have hpos : 0 < R := by linarith
   unfold radialLaplacian
   calc
     |∑ d : C19Neighbor, normalizedWeight d *
@@ -84,7 +88,7 @@ theorem slow_cosine_radial_bound (R : ℝ) (hR : 1 ≤ R) (i : Site) :
         (slowCosineProfile R i -
           slowCosineProfile R (infiniteGeometry.neighbor i d))| :=
         Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ d : C19Neighbor, normalizedWeight d := by
+    _ ≤ ∑ d : C19Neighbor, normalizedWeight d * (1 / (4 * R)) := by
       apply Finset.sum_le_sum
       intro d _
       have hw : 0 ≤ normalizedWeight d := by
@@ -92,15 +96,20 @@ theorem slow_cosine_radial_bound (R : ℝ) (hR : 1 ≤ R) (i : Site) :
         exact div_nonneg (le_of_lt (c19_weight_positive d)) (by norm_num)
       rw [abs_mul, abs_of_nonneg hw]
       have hb := slow_cosine_neighbor_bound R hR i d
-      have hsmall : |slowCosineProfile R i -
-          slowCosineProfile R (infiniteGeometry.neighbor i d)| ≤ 1 := by
-        have hpos : 0 < R := by linarith
-        calc
-          _ ≤ 1 / (4 * R) := hb
-          _ ≤ 1 := by apply (div_le_iff₀ (by positivity)).2; nlinarith
-      nlinarith [mul_le_mul_of_nonneg_left hsmall hw]
-    _ = 4 := by
-      norm_num [normalizedWeight, c19Weight, Fin.sum_univ_succ]
+      exact mul_le_mul_of_nonneg_left hb hw
+    _ = 1 / R := by
+      rw [← Finset.sum_mul]
+      have hs : (∑ d : C19Neighbor, normalizedWeight d) = 4 := by
+        norm_num [normalizedWeight, c19Weight, Fin.sum_univ_succ]
+      rw [hs]
+      field_simp
+      ring
+
+theorem slow_cosine_radial_bound (R : ℝ) (hR : 1 ≤ R) (i : Site) :
+    |radialLaplacian infiniteGeometry (slowCosineProfile R) i| ≤ 4 := by
+  have hpos : 0 < R := by linarith
+  have hsmall : 1 / R ≤ 1 := (div_le_iff₀ hpos).2 (by linarith)
+  linarith [slow_cosine_radial_decay R hR i]
 
 theorem slow_cosine_exact_occupied_step (R : ℝ) (hR : 1 ≤ R)
     (n : ℕ) :

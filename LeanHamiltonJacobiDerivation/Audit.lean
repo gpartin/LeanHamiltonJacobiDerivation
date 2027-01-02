@@ -44,6 +44,7 @@ import LeanHamiltonJacobiDerivation.RotatingSlowLinks
 #print axioms LeanHamiltonJacobi.slow_cosine_strictly_occupied
 #print axioms LeanHamiltonJacobi.slow_cosine_two_clock_rates_separate
 #print axioms LeanHamiltonJacobi.slow_cosine_transverse_onsite_gap
+#print axioms LeanHamiltonJacobi.slow_cosine_radial_decay
 #print axioms LeanHamiltonJacobi.aligned_area_zero
 #print axioms LeanHamiltonJacobi.aligned_transverse_channel
 #print axioms LeanHamiltonJacobi.aligned_transverse_spring_channel
