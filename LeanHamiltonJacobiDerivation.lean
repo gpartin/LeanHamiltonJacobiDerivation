@@ -3,3 +3,4 @@ import LeanHamiltonJacobiDerivation.UniformPhase
 import LeanHamiltonJacobiDerivation.LiveChiBackground
 import LeanHamiltonJacobiDerivation.VariableMatterTangent
 import LeanHamiltonJacobiDerivation.OccupiedProfileBalance
+import LeanHamiltonJacobiDerivation.LiveOccupiedProfile

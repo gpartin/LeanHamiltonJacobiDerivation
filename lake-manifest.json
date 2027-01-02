@@ -5,8 +5,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/C19Core.git",
-      "rev": "8a93eee2bf11813d8aabc2bec2dac035f96df7a2",
-      "inputRev": "8a93eee2bf11813d8aabc2bec2dac035f96df7a2",
+      "rev": "0604380407f4bf6806e378802ae226bcc0826383",
+      "inputRev": "0604380407f4bf6806e378802ae226bcc0826383",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -25,6 +25,18 @@
       "name": "LeanDiracDerivation",
       "manifestFile": "lake-manifest.json",
       "configFile": "lakefile.lean"
+    },
+    {
+      "type": "git",
+      "url": "https://github.com/gpartin/LeanGravityDerivation.git",
+      "rev": "ff9d52eeabd5286ad3f4b97b7c917200ec4720cb",
+      "inputRev": "ff9d52eeabd5286ad3f4b97b7c917200ec4720cb",
+      "subDir": null,
+      "scope": "",
+      "inherited": false,
+      "name": "LeanGravityDerivation",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
     },
     {
       "url": "https://github.com/leanprover-community/mathlib4",
