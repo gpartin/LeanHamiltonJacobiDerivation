@@ -16,6 +16,11 @@ open C19Core.CoarseGraining
 
 noncomputable section
 
+-- The two expanded native C19 tangent expressions require more elaboration
+-- heartbeats than the default, even though the proofs below use factored
+-- identities and avoid unfolding the full lattice operator.
+set_option maxHeartbeats 1000000
+
 def weakFramedArea (R : ℝ) (n : ℕ) (A B : Site → ℂ)
     (i : Site) : ℂ :=
   spectralRulerForce asDiracGeometry (weakAreaEnvelope R A B) i -
