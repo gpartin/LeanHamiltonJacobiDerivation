@@ -72,6 +72,8 @@ import LeanHamiltonJacobiDerivation.SlowPopulationLinks
 #print axioms LeanHamiltonJacobi.unit_phase_amplitude_link
 #print axioms LeanHamiltonJacobi.native_matter_clock_link
 #print axioms LeanHamiltonJacobi.fifth_power_link_bound
+#print axioms LeanHamiltonJacobi.slow_cosine_displacement_link
+#print axioms LeanHamiltonJacobi.slow_cosine_well_link
 #print axioms LeanHamiltonJacobi.supported_population_safe_band
 #print axioms LeanHamiltonJacobi.safe_band_exact_step
 #print axioms LeanHamiltonJacobi.slow_cosine_exact_occupied_step
