@@ -12,6 +12,8 @@ does not assert the existence or stability of a separated moving branch.
 
 namespace LeanHamiltonJacobi
 
+open Stage1Native Stage1Native.SharedAction
+
 noncomputable section
 
 #check LeanHamiltonJacobi.native_phase_step_trace
@@ -37,7 +39,7 @@ matter row. Only the action-derived C19 spatial response remains. -/
 theorem uniform_matter_at_one_spatial (h p c L : ℝ) :
     uniformMatterAtOne h p c L =
       (((h ^ 2 * c ^ 2 * L / 361 : ℝ) : ℂ)) := by
-  unfold uniformMatterAtOne
+  dsimp only [uniformMatterAtOne]
   rw [native_phase_step_trace]
   push_cast
   ring
@@ -47,7 +49,7 @@ direct χ spring and reciprocal area response both survive. -/
 theorem uniform_chi_at_one_spatial (h p c L : ℝ) :
     uniformChiAtOne h p c L =
       (((h ^ 2 * (1 + p ^ 2 / 361) * L : ℝ) : ℂ)) := by
-  unfold uniformChiAtOne
+  dsimp only [uniformChiAtOne]
   rw [native_phase_step_trace]
   push_cast
   ring
