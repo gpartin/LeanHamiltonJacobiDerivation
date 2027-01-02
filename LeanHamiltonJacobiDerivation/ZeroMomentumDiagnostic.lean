@@ -1,4 +1,5 @@
 import LeanHamiltonJacobiDerivation.CoupledTransverseSymbol
+import LeanHamiltonJacobiDerivation.WeakScaleTimeFrame
 
 /-!
 # Zero-momentum diagnostic for the two occupied transverse modes
@@ -40,10 +41,42 @@ theorem uniform_zero_momentum_two_force_rows
       -(0 : ℂ) * (1 : ℂ) := by
     simp [uniform_scalar_stencil_zero g i]
   constructor
-  · simpa using aligned_matter_mode_symbol g p c 0 α β
+  · have h := aligned_matter_mode_symbol g p c 0 α β
       (fun _ : Site => 1) i hu
-  · simpa using aligned_regulator_mode_symbol g p c 0 α β
+    convert h using 1 <;> push_cast <;> ring
+  · have h := aligned_regulator_mode_symbol g p c 0 α β
       (fun _ : Site => 1) i hu
+    convert h using 1 <;> push_cast <;> ring
+
+/-- For the two exact zero-momentum native restoring rates, removing each
+field's own centered carrier leaves a constant envelope in *both* channels.
+This is the exact algebraic zero-momentum degeneracy that a later isolated
+branch estimate must address. It does not claim packet stability. -/
+theorem two_native_clock_zero_envelopes (dt p c : ℝ)
+    (hm : 0 ≤ Stage1Native.V2.centeredPhaseRateSq dt (p ^ 2 + c ^ 2))
+    (hc : 0 ≤ Stage1Native.V2.centeredPhaseRateSq dt
+      (p ^ 2 + calibrationWell (c ^ 2))) :
+    let zm := Stage1Native.V2.harmonicPhaseStep dt (p ^ 2 + c ^ 2)
+    let zc := Stage1Native.V2.harmonicPhaseStep dt
+      (p ^ 2 + calibrationWell (c ^ 2))
+    Complex.normSq zm = 1 ∧ Complex.normSq zc = 1 ∧
+      zm + star zm - 2 +
+        (((dt ^ 2 * (p ^ 2 + c ^ 2) : ℝ) : ℂ)) = 0 ∧
+      zc + star zc - 2 +
+        (((dt ^ 2 * (p ^ 2 + calibrationWell (c ^ 2)) : ℝ) : ℂ)) = 0 := by
+  dsimp only
+  have htm := native_phase_step_trace dt (p ^ 2 + c ^ 2)
+  have htc := native_phase_step_trace dt
+    (p ^ 2 + calibrationWell (c ^ 2))
+  dsimp only at htm htc
+  refine ⟨(Stage1Native.V2.harmonic_phase_step_laws _ _ hm).1,
+    (Stage1Native.V2.harmonic_phase_step_laws _ _ hc).1, ?_, ?_⟩
+  · rw [htm]
+    push_cast
+    ring
+  · rw [htc]
+    push_cast
+    ring
 
 end
 end LeanHamiltonJacobi

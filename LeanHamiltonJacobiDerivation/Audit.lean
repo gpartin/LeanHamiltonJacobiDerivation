@@ -70,6 +70,7 @@ import LeanHamiltonJacobiDerivation.SlowPopulationLinks
 #print axioms LeanHamiltonJacobi.weak_matter_force_in_frame
 #print axioms LeanHamiltonJacobi.weak_chi_force_in_frame
 #print axioms LeanHamiltonJacobi.uniform_zero_momentum_two_force_rows
+#print axioms LeanHamiltonJacobi.two_native_clock_zero_envelopes
 #print axioms LeanHamiltonJacobi.live_spectral_product_residual
 #print axioms LeanHamiltonJacobi.live_transverse_area_residual
 #print axioms LeanHamiltonJacobi.live_spectral_product_residual_bound
