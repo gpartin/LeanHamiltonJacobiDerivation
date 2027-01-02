@@ -160,7 +160,9 @@ theorem slow_cosine_population_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
     slow_cosine_population_radial_correction R hR j
   have hB : |B i - B j| ≤ 2 / R := by
     calc
-      _ ≤ |B i| + |B j| := abs_sub_le _ _
+      _ ≤ |B i| + |B j| := by
+        simpa only [sub_zero, zero_sub, abs_neg] using
+          (abs_sub_le (B i) (0 : ℝ) (B j))
       _ ≤ 1 / R + 1 / R := add_le_add hBi hBj
       _ = 2 / R := by ring
   rw [hform i, hform j]
@@ -168,7 +170,9 @@ theorem slow_cosine_population_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
       (A i - A j) - (B i - B j) := by ring
   rw [heq]
   calc
-    _ ≤ |A i - A j| + |B i - B j| := abs_sub_le _ _
+    _ ≤ |A i - A j| + |B i - B j| := by
+      simpa only [sub_zero, zero_sub, abs_neg] using
+        (abs_sub_le (A i - A j) (0 : ℝ) (B i - B j))
     _ ≤ 1 / R + 2 / R := add_le_add hA hB
     _ = 3 / R := by ring
 
