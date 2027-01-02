@@ -77,9 +77,11 @@ theorem weak_carrier_total_density (R : ℝ) (hR : 1 ≤ R)
     norm_num [Stage1Native.V2.centeredPhaseRateSq]
   have hc : Complex.normSq (weakCosineChiCarrier R n i) =
       weakCosineProfile R i ^ 2 := by
-    simp [weakCosineChiCarrier, Complex.normSq_mul,
-      LeanEinstein.infinite_clock_density 1 (1 / 19) 100 n
-        (by norm_num) hk, Complex.normSq_ofReal]
+    simp only [weakCosineChiCarrier, Complex.normSq_mul,
+      Complex.normSq_ofReal]
+    rw [LeanEinstein.infinite_clock_density 1 (1 / 19) 100 n
+      (by norm_num) hk]
+    ring
   rw [hp, hc]
   ring
 
@@ -152,7 +154,13 @@ theorem weak_area_stencil_two_clock_frame
             spectralRulerForce asDiracGeometry
               (fun j => weakCosineMatterPhase R n j *
                 weakAreaEnvelope R A B j) i by
-        rw [← mul_assoc, hy, one_mul]]
+        calc
+          _ = star (weakCosineMatterPhase R n i) *
+              (star (weakChiPhase n) * weakChiPhase n) *
+              spectralRulerForce asDiracGeometry
+                (fun j => weakCosineMatterPhase R n j *
+                  weakAreaEnvelope R A B j) i := by ring
+          _ = _ := by rw [hy]; ring]
     _ = _ := exact_site_carrier_connection asDiracGeometry
       (weakCosineMatterPhase R n) (weakAreaEnvelope R A B) i
       (weak_cosine_matter_phase_unit R hR n i)
