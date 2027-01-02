@@ -40,6 +40,7 @@ import LeanHamiltonJacobiDerivation.AlignedTransverseChannels
 #print axioms LeanHamiltonJacobi.slow_profile_product_residual
 #print axioms LeanHamiltonJacobi.slow_cosine_strictly_occupied
 #print axioms LeanHamiltonJacobi.slow_cosine_two_clock_rates_separate
+#print axioms LeanHamiltonJacobi.slow_cosine_transverse_onsite_gap
 #print axioms LeanHamiltonJacobi.aligned_area_zero
 #print axioms LeanHamiltonJacobi.aligned_transverse_channel
 #print axioms LeanHamiltonJacobi.aligned_transverse_spring_channel
@@ -47,6 +48,8 @@ import LeanHamiltonJacobiDerivation.AlignedTransverseChannels
 #print axioms LeanHamiltonJacobi.aligned_background_area_stencil_zero
 #print axioms LeanHamiltonJacobi.aligned_transverse_area_stencil
 #print axioms LeanHamiltonJacobi.aligned_transverse_spring_stencil
+#print axioms LeanHamiltonJacobi.aligned_transverse_matter_force
+#print axioms LeanHamiltonJacobi.aligned_transverse_regulator_force
 #print axioms LeanHamiltonJacobi.supported_population_safe_band
 #print axioms LeanHamiltonJacobi.safe_band_exact_step
 #print axioms LeanHamiltonJacobi.slow_cosine_exact_occupied_step

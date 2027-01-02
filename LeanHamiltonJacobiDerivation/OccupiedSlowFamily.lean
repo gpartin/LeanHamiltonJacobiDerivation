@@ -123,5 +123,29 @@ theorem slow_cosine_two_clock_rates_separate (R : ℝ) (hR : 1 ≤ R)
     (slow_cosine_band R) (slow_cosine_radial_bound R hR)).1 i
   nlinarith
 
+/-- The two transverse onsite restoring rates have a gap of at least 324
+in native squared-rate units. This is a zero-spatial-momentum bound, not
+yet a uniform gap for the full coupled spatial or time-dependent symbol. -/
+theorem slow_cosine_transverse_onsite_gap (R : ℝ) (i : Site) :
+    324 ≤
+      (slowCosineProfile R i ^ 2 + supportedPopulation 100
+        (slowCosineProfile R) i) -
+      (supportedPopulation 100 (slowCosineProfile R) i +
+        C19Core.CoarseGraining.calibrationWell
+          (slowCosineProfile R i ^ 2)) := by
+  obtain ⟨hflo, hfhi⟩ := slow_cosine_band R i
+  have hx : slowCosineProfile R i ^ 2 - 19 ^ 2 ≤ 0 := by nlinarith
+  have hx4 : 0 ≤ (slowCosineProfile R i ^ 2 - 19 ^ 2) ^ 4 := by positivity
+  have hx5 : (slowCosineProfile R i ^ 2 - 19 ^ 2) ^ 5 ≤ 0 := by
+    calc
+      _ = (slowCosineProfile R i ^ 2 - 19 ^ 2) *
+          (slowCosineProfile R i ^ 2 - 19 ^ 2) ^ 4 := by ring
+      _ ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hx hx4
+  have hw : C19Core.CoarseGraining.calibrationWell
+      (slowCosineProfile R i ^ 2) ≤ 0 := by
+    unfold C19Core.CoarseGraining.calibrationWell
+    exact div_nonpos_of_nonpos_of_nonneg (by nlinarith only [hx5]) (by norm_num)
+  nlinarith
+
 end
 end LeanHamiltonJacobi

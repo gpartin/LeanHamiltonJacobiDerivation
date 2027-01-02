@@ -86,5 +86,40 @@ theorem aligned_transverse_spring_stencil (g : LeanDirac.C19Lattice Site)
     (fun j => (![0, p j * b j - c j * a j, 0], ![b j, 0, 0])) i) = _
   simp [vectorStencil, map_sum, eval, spectralRulerForce, Complex.real_smul]
 
+/-- Exact first force row on an aligned but spatially varying occupied
+background. Both perturbation fields enter the transported area. -/
+theorem aligned_transverse_matter_force (g : LeanDirac.C19Lattice Site)
+    (p c a b : Site → ℂ) (i : Site) :
+    (LeanWeakForce.fullForceTangent g (alignedLayer p c)
+      (alignedTransverseDirection a b) i).1 0 =
+      -((Complex.normSq (p i) + Complex.normSq (c i) : ℝ) : ℂ) * a i -
+      star (c i) * spectralRulerForce g
+        (fun j => p j * b j - c j * a j) i / 361 := by
+  simp [LeanWeakForce.fullForceTangent,
+    LeanWeakForce.fullLocalTangent, LeanWeakForce.fullTransportTangent,
+    alignedLayer, alignedTransverseDirection, LeanDirac.c3RealPair,
+    LeanDirac.density, LeanDirac.wedgeAdjoint,
+    aligned_background_area_stencil_zero, aligned_transverse_area_stencil,
+    LeanDirac.c3ScaleReal, Fin.sum_univ_three, Complex.real_smul] <;> ring
+
+/-- The reciprocal regulator row contains the same area channel with the
+opposite adjoint and the independent direct χ spring. -/
+theorem aligned_transverse_regulator_force (g : LeanDirac.C19Lattice Site)
+    (p c a b : Site → ℂ) (i : Site) :
+    (LeanWeakForce.fullForceTangent g (alignedLayer p c)
+      (alignedTransverseDirection a b) i).2 0 =
+      -((Complex.normSq (p i) +
+        calibrationWell (Complex.normSq (c i)) : ℝ) : ℂ) * b i +
+      star (p i) * spectralRulerForce g
+        (fun j => p j * b j - c j * a j) i / 361 +
+      spectralRulerForce g b i := by
+  simp [LeanWeakForce.fullForceTangent,
+    LeanWeakForce.fullLocalTangent, LeanWeakForce.fullTransportTangent,
+    alignedLayer, alignedTransverseDirection, LeanDirac.c3RealPair,
+    LeanDirac.density, LeanDirac.wedgeAdjoint,
+    aligned_background_area_stencil_zero, aligned_transverse_area_stencil,
+    aligned_transverse_spring_stencil, LeanDirac.c3ScaleReal,
+    Fin.sum_univ_three, Complex.real_smul] <;> ring
+
 end
 end LeanHamiltonJacobi
