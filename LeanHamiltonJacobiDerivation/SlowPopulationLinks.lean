@@ -218,5 +218,52 @@ theorem slow_cosine_matter_rate_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
     _ ≤ 19 / (2 * R) + 3 / R := add_le_add hsq hq
     _ = 25 / (2 * R) := by ring
 
+private theorem sqrt_link_le_original_link {a b : ℝ}
+    (ha : 1 ≤ a) (hb : 1 ≤ b) :
+    |Real.sqrt a - Real.sqrt b| ≤ |a - b| := by
+  have ha0 : 0 ≤ a := by linarith
+  have hb0 : 0 ≤ b := by linarith
+  have hsa : 1 ≤ Real.sqrt a := by
+    simpa using Real.sqrt_le_sqrt ha
+  have hsb : 1 ≤ Real.sqrt b := by
+    simpa using Real.sqrt_le_sqrt hb
+  have hsqA := Real.sq_sqrt ha0
+  have hsqB := Real.sq_sqrt hb0
+  rcases le_total (Real.sqrt a) (Real.sqrt b) with hle | hle
+  · have hab : a ≤ b := by nlinarith
+    rw [abs_of_nonpos (sub_nonpos.mpr hle),
+      abs_of_nonpos (sub_nonpos.mpr hab)]
+    have hmul :
+        (Real.sqrt b - Real.sqrt a) * 1 ≤
+          (Real.sqrt b - Real.sqrt a) *
+            (Real.sqrt b + Real.sqrt a) :=
+      mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+    nlinarith
+  · have hab : b ≤ a := by nlinarith
+    rw [abs_of_nonneg (sub_nonneg.mpr hle),
+      abs_of_nonneg (sub_nonneg.mpr hab)]
+    have hmul :
+        (Real.sqrt a - Real.sqrt b) * 1 ≤
+          (Real.sqrt a - Real.sqrt b) *
+            (Real.sqrt a + Real.sqrt b) :=
+      mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+    nlinarith
+
+/-- The exact matter carrier's square-root occupation varies on the same
+scale as its action-balanced occupation, with no independent amplitude input. -/
+theorem slow_cosine_matter_amplitude_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
+    (i : Site) (d : C19Neighbor) :
+    |Real.sqrt (supportedPopulation 100 (slowCosineProfile R) i) -
+      Real.sqrt (supportedPopulation 100 (slowCosineProfile R)
+        (infiniteGeometry.neighbor i d))| ≤ 3 / R := by
+  have hi := (supported_population_safe_band (slowCosineProfile R)
+    (slow_cosine_band R) (slow_cosine_radial_bound R hR)).1 i
+  have hj := (supported_population_safe_band (slowCosineProfile R)
+    (slow_cosine_band R) (slow_cosine_radial_bound R hR)).1
+      (infiniteGeometry.neighbor i d)
+  exact (sqrt_link_le_original_link (by linarith [hi])
+    (by linarith [hj])).trans
+      (slow_cosine_population_neighbor_bound R hR i d)
+
 end
 end LeanHamiltonJacobi
