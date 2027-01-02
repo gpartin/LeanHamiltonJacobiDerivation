@@ -68,10 +68,22 @@ theorem weak_cosine_centered_time_factor (R : ℝ) (hR : 1 ≤ R)
 theorem native_phase_step_trace (dt k : ℝ) :
     let z := Stage1Native.V2.harmonicPhaseStep dt k
     z + star z = (((2 - dt ^ 2 * k : ℝ) : ℂ)) := by
+  dsimp only
   apply Complex.ext
-  · simp [Stage1Native.V2.harmonicPhaseStep]
+  · rw [Complex.add_re,
+      show (star (Stage1Native.V2.harmonicPhaseStep dt k)).re =
+        (Stage1Native.V2.harmonicPhaseStep dt k).re from rfl,
+      Complex.ofReal_re]
+    change (1 - dt ^ 2 * k / 2) + (1 - dt ^ 2 * k / 2) =
+      2 - dt ^ 2 * k
     ring
-  · simp [Stage1Native.V2.harmonicPhaseStep]
+  · rw [Complex.add_im,
+      show (star (Stage1Native.V2.harmonicPhaseStep dt k)).im =
+        -(Stage1Native.V2.harmonicPhaseStep dt k).im from rfl,
+      Complex.ofReal_im]
+    change dt * Real.sqrt (Stage1Native.V2.centeredPhaseRateSq dt k) +
+      -(dt * Real.sqrt (Stage1Native.V2.centeredPhaseRateSq dt k)) = 0
+    ring
 
 /-- The local occupied restoring rate cancels exactly when the centered
 time operator is expressed relative to its own native matter clock.
