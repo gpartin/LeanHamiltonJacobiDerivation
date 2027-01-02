@@ -62,6 +62,8 @@ import LeanHamiltonJacobiDerivation.SlowPopulationLinks
 #print axioms LeanHamiltonJacobi.frozen_transverse_diagonal_gap
 #print axioms LeanHamiltonJacobi.supported_population_bounds
 #print axioms LeanHamiltonJacobi.slow_cosine_frozen_diagonal_gap
+#print axioms LeanHamiltonJacobi.weak_carrier_total_density
+#print axioms LeanHamiltonJacobi.weak_area_stencil_two_clock_frame
 #print axioms LeanHamiltonJacobi.live_spectral_product_residual
 #print axioms LeanHamiltonJacobi.live_transverse_area_residual
 #print axioms LeanHamiltonJacobi.live_spectral_product_residual_bound

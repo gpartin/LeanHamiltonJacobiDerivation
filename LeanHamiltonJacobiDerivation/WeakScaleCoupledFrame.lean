@@ -1,4 +1,5 @@
 import LeanHamiltonJacobiDerivation.WeakScaleTimeFrame
+import LeanHamiltonJacobiDerivation.CoRotatingC19
 
 /-!
 # Shared area channel in the two live rotating frames
@@ -15,6 +16,15 @@ open Stage1Native Stage1Native.SharedAction
 open C19Core.CoarseGraining
 
 noncomputable section
+
+private theorem weak_spectral_const_mul (g : LeanDirac.C19Lattice Site)
+    (z : ℂ) (u : Site → ℂ) (i : Site) :
+    spectralRulerForce g (fun j => z * u j) i =
+      z * spectralRulerForce g u i := by
+  simp only [spectralRulerForce, Complex.real_smul, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro d _
+  ring
 
 def weakChiPhase (n : ℕ) : ℂ :=
   Stage1Native.V2.harmonicPhaseStep (1 / 19) 100 ^ n
@@ -47,6 +57,31 @@ theorem weak_chi_transverse_onsite_defect (R : ℝ) (hR : 1 ≤ R)
     ring
   rw [heq, abs_neg]
   exact weak_cosine_population_radial_correction R hR i
+
+/-- The exact aligned background's matter-plus-regulator density is the
+local action-selected matter clock rate. This connects the full force row
+to the sitewise temporal carrier without a fitted mass term. -/
+theorem weak_carrier_total_density (R : ℝ) (hR : 1 ≤ R)
+    (n : ℕ) (i : Site) :
+    Complex.normSq (weakCosineMatterCarrier R n i) +
+      Complex.normSq (weakCosineChiCarrier R n i) =
+      weakCosineProfile R i ^ 2 +
+        supportedPopulation 100 (weakCosineProfile R) i := by
+  have hsafe := supported_population_safe_band (weakCosineProfile R)
+    (weak_cosine_band R hR) (weak_cosine_radial_bound R hR)
+  have hp : Complex.normSq (weakCosineMatterCarrier R n i) =
+      supportedPopulation 100 (weakCosineProfile R) i := by
+    exact LeanEinstein.infinite_clock_density _ _ _ n
+      (hsafe.1 i) (hsafe.2.2 i)
+  have hk : 0 ≤ Stage1Native.V2.centeredPhaseRateSq (1 / 19) 100 := by
+    norm_num [Stage1Native.V2.centeredPhaseRateSq]
+  have hc : Complex.normSq (weakCosineChiCarrier R n i) =
+      weakCosineProfile R i ^ 2 := by
+    simp [weakCosineChiCarrier, Complex.normSq_mul,
+      LeanEinstein.infinite_clock_density 1 (1 / 19) 100 n
+        (by norm_num) hk, Complex.normSq_ofReal]
+  rw [hp, hc]
+  ring
 
 /-- Both background fields and both perturbations enter the same native
 exterior-area combination. The carrier product is derived by substitution
@@ -91,7 +126,7 @@ theorem weak_area_stencil_two_clock_frame
       (fun j => weakChiPhase n *
         (weakCosineMatterPhase R n j * weakAreaEnvelope R A B j)) := by
     funext j
-    exact weak_area_carrier_factor R n A B j
+    simpa only [mul_assoc] using weak_area_carrier_factor R n A B j
   have hy : star (weakChiPhase n) * weakChiPhase n = 1 := by
     have hyu := weak_chi_phase_unit n
     simpa [mul_comm, hyu] using Complex.mul_conj (weakChiPhase n)
@@ -106,7 +141,7 @@ theorem weak_area_stencil_two_clock_frame
         spectralRulerForce asDiracGeometry
           (fun j => weakCosineMatterPhase R n j *
             weakAreaEnvelope R A B j) i := by
-      rw [hfun, spectral_const_mul]
+      rw [hfun, weak_spectral_const_mul]
       rw [show star (weakCosineMatterPhase R n i) *
           star (weakChiPhase n) *
           (weakChiPhase n *
