@@ -17,7 +17,7 @@ open C19Core.CoarseGraining
 
 noncomputable section
 
-private theorem weak_spectral_const_mul (g : LeanDirac.C19Lattice Site)
+theorem weak_spectral_const_mul (g : LeanDirac.C19Lattice Site)
     (z : ℂ) (u : Site → ℂ) (i : Site) :
     spectralRulerForce g (fun j => z * u j) i =
       z * spectralRulerForce g u i := by

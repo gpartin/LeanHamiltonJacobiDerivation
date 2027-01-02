@@ -67,6 +67,7 @@ import LeanHamiltonJacobiDerivation.SlowPopulationLinks
 #print axioms LeanHamiltonJacobi.weak_carrier_total_density
 #print axioms LeanHamiltonJacobi.weak_area_stencil_two_clock_frame
 #print axioms LeanHamiltonJacobi.weak_matter_force_in_frame
+#print axioms LeanHamiltonJacobi.weak_chi_force_in_frame
 #print axioms LeanHamiltonJacobi.live_spectral_product_residual
 #print axioms LeanHamiltonJacobi.live_transverse_area_residual
 #print axioms LeanHamiltonJacobi.live_spectral_product_residual_bound
