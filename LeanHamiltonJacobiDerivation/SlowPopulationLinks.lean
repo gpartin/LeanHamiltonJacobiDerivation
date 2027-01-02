@@ -176,5 +176,47 @@ theorem slow_cosine_population_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
     _ ≤ 1 / R + 2 / R := add_le_add hA hB
     _ = 3 / R := by ring
 
+/-- The exact occupied matter clock rate, rather than a supplied optical
+coefficient, varies by at most the native inverse profile scale per C19 link. -/
+theorem slow_cosine_matter_rate_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
+    (i : Site) (d : C19Neighbor) :
+    |(slowCosineProfile R i ^ 2 +
+        supportedPopulation 100 (slowCosineProfile R) i) -
+      (slowCosineProfile R (infiniteGeometry.neighbor i d) ^ 2 +
+        supportedPopulation 100 (slowCosineProfile R)
+          (infiniteGeometry.neighbor i d))| ≤ 25 / (2 * R) := by
+  let j := infiniteGeometry.neighbor i d
+  let fi := slowCosineProfile R i
+  let fj := slowCosineProfile R j
+  let qi := supportedPopulation 100 (slowCosineProfile R) i
+  let qj := supportedPopulation 100 (slowCosineProfile R) j
+  have hRpos : 0 < R := by linarith
+  have hflo : 0 ≤ fi := by dsimp [fi]; linarith [(slow_cosine_band R i).1]
+  have hjlo : 0 ≤ fj := by dsimp [fj]; linarith [(slow_cosine_band R j).1]
+  have hsum : |fi + fj| ≤ 38 := by
+    rw [abs_of_nonneg (add_nonneg hflo hjlo)]
+    dsimp [fi, fj]
+    linarith [(slow_cosine_band R i).2, (slow_cosine_band R j).2]
+  have hlink : |fi - fj| ≤ 1 / (4 * R) :=
+    slow_cosine_neighbor_bound R hR i d
+  have hsq : |fi ^ 2 - fj ^ 2| ≤ 19 / (2 * R) := by
+    rw [show fi ^ 2 - fj ^ 2 = (fi - fj) * (fi + fj) by ring, abs_mul]
+    calc
+      |fi - fj| * |fi + fj| ≤ (1 / (4 * R)) * |fi + fj| :=
+        mul_le_mul_of_nonneg_right hlink (abs_nonneg _)
+      _ ≤ (1 / (4 * R)) * 38 :=
+        mul_le_mul_of_nonneg_left hsum (by positivity)
+      _ = 19 / (2 * R) := by ring
+  have hq : |qi - qj| ≤ 3 / R :=
+    slow_cosine_population_neighbor_bound R hR i d
+  change |(fi ^ 2 + qi) - (fj ^ 2 + qj)| ≤ 25 / (2 * R)
+  have heq : (fi ^ 2 + qi) - (fj ^ 2 + qj) =
+      (fi ^ 2 - fj ^ 2) + (qi - qj) := by ring
+  rw [heq]
+  calc
+    _ ≤ |fi ^ 2 - fj ^ 2| + |qi - qj| := abs_add_le _ _
+    _ ≤ 19 / (2 * R) + 3 / R := add_le_add hsq hq
+    _ = 25 / (2 * R) := by ring
+
 end
 end LeanHamiltonJacobi
