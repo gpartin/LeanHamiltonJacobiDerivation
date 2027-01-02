@@ -11,6 +11,7 @@ import LeanHamiltonJacobiDerivation.OccupiedSlowProfileSafety
 import LeanHamiltonJacobiDerivation.OccupiedSlowFamily
 import LeanHamiltonJacobiDerivation.LiveForceTangent
 import LeanHamiltonJacobiDerivation.SlowProfileTransportResidual
+import LeanHamiltonJacobiDerivation.AlignedTransverseChannels
 
 #print axioms LeanHamiltonJacobi.native_rate_squared_nonnegative
 #print axioms LeanHamiltonJacobi.native_characteristic_error
@@ -39,6 +40,9 @@ import LeanHamiltonJacobiDerivation.SlowProfileTransportResidual
 #print axioms LeanHamiltonJacobi.slow_profile_product_residual
 #print axioms LeanHamiltonJacobi.slow_cosine_strictly_occupied
 #print axioms LeanHamiltonJacobi.slow_cosine_two_clock_rates_separate
+#print axioms LeanHamiltonJacobi.aligned_area_zero
+#print axioms LeanHamiltonJacobi.aligned_transverse_channel
+#print axioms LeanHamiltonJacobi.aligned_transverse_spring_channel
 #print axioms LeanHamiltonJacobi.supported_population_safe_band
 #print axioms LeanHamiltonJacobi.safe_band_exact_step
 #print axioms LeanHamiltonJacobi.slow_cosine_exact_occupied_step
