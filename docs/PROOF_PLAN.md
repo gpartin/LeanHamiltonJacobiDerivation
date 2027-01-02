@@ -104,6 +104,8 @@ Proof discovery for the χ temporal handoff found the sitewise matter factorizat
 
 Proof discovery for the coupled residual handoff found `full_native_centered_step_derivative`, both `weak_*_force_in_frame` rows, and both centered-time splits in this pinned owner source at `f641be7`. `WeakScaleCoupledResidual` proves two exact residual identities. Each framed left side equals the corresponding original centered native tangent residual multiplied by its carrier phase. The χ row retains its action-derived radial onsite mismatch, reciprocal area term and direct spring. Broad conversion and a generic fully expanded lemma caused Lean elaboration failures; factoring the proof into direct applications of the checked clock and force rows resolved them. The [hosted build and axiom audit 53284004781](https://github.com/gpartin/LeanHamiltonJacobiDerivation/actions/runs/53284004781) passed at `e0c602d`. These identities are not scalar Hamiltonians or packet solutions. The next genuine implication is time-uniform control of a coupled solution and its full two-scale residual on a fixed measured chart.
 
+`UniformTwoClockTransfer` evaluates the centered reciprocal spatial symbol at unit envelope multiplier on the uniform occupied state. The carrier traces remove their own onsite native rates, and the determinant is `h^4 c^2 L^2/361`; its double zero at `L=0` agrees with `ZeroMomentumDiagnostic`. The [hosted build and axiom audit 53286030419](https://github.com/gpartin/LeanHamiltonJacobiDerivation/actions/runs/53286030419) passed at `68ab8a4`. This exact diagnostic does not establish spectral root locations, an isolated moving branch, or stability on the variable occupied history.
+
 ## Current stage verdict
 
 | Stage | Verdict | Claim boundary |
