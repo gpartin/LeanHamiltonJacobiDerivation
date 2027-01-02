@@ -43,7 +43,7 @@ theorem live_occupied_background_with_tangent :
           LeanEinstein.V37EightSiteScreening.matter N i
         LeanEinstein.Stage1.FreelyEvolves (1 / 19)
           (rotatingLayers (1 / 19) 0 r ρ) ∧
-        (∀ (i : Site), i ∈ exteriorUnitCore → r i < 10) ∧
+        (∀ (i : Site), i ∈ LeanEinstein.exteriorUnitCore → r i < 10) ∧
         Tendsto r cofinite (𝓝 10) ∧
         ∀ (n : ℕ) (d : VectorLayer Site) (i : Site) (k : Fin 3),
           let q := vectorLayer (rotatingLayers (1 / 19) 0 r ρ n)
