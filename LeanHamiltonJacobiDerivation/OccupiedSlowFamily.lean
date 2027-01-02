@@ -1,4 +1,5 @@
 import LeanHamiltonJacobiDerivation.OccupiedSlowProfileSafety
+import C19Core.Extensions.CoarseGraining.OperationalOrbit
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!

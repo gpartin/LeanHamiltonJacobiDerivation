@@ -98,7 +98,7 @@ theorem aligned_transverse_matter_force (g : LeanDirac.C19Lattice Site)
   simp [LeanWeakForce.fullForceTangent,
     LeanWeakForce.fullLocalTangent, LeanWeakForce.fullTransportTangent,
     alignedLayer, alignedTransverseDirection, LeanDirac.c3RealPair,
-    LeanDirac.density, LeanDirac.wedgeAdjoint,
+    LeanDirac.density, wedgeAdjoint,
     aligned_background_area_stencil_zero, aligned_transverse_area_stencil,
     LeanDirac.c3ScaleReal, Fin.sum_univ_three, Complex.real_smul] <;> ring
 
@@ -116,7 +116,7 @@ theorem aligned_transverse_regulator_force (g : LeanDirac.C19Lattice Site)
   simp [LeanWeakForce.fullForceTangent,
     LeanWeakForce.fullLocalTangent, LeanWeakForce.fullTransportTangent,
     alignedLayer, alignedTransverseDirection, LeanDirac.c3RealPair,
-    LeanDirac.density, LeanDirac.wedgeAdjoint,
+    LeanDirac.density, wedgeAdjoint,
     aligned_background_area_stencil_zero, aligned_transverse_area_stencil,
     aligned_transverse_spring_stencil, LeanDirac.c3ScaleReal,
     Fin.sum_univ_three, Complex.real_smul] <;> ring
