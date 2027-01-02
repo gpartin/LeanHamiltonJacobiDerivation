@@ -93,7 +93,7 @@ theorem live_spectral_product_residual_bound (g : LeanDirac.C19Lattice Site)
       have h2w : 0 ≤ 2 * LeanDirac.c19Weight d := by nlinarith [hw]
       rw [show ‖((2 * LeanDirac.c19Weight d : ℝ) : ℂ)‖ =
           2 * LeanDirac.c19Weight d by
-        simp [Complex.norm_real, abs_of_nonneg h2w]]
+        simpa only [Complex.norm_real, abs_of_nonneg h2w]]
       gcongr
       · exact hc d
       · exact hu d
