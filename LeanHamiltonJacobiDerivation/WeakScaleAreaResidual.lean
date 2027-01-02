@@ -81,8 +81,10 @@ theorem weak_cosine_live_area_residual_slow_time
     calc
       _ ≤ (275 * R ^ 2 + 3) / R ^ 3 :=
         div_le_div_of_nonneg_right (by linarith [hn]) (by positivity)
-      _ = 275 / R + 3 / R ^ 3 := by ring
-      _ ≤ 275 / R + 3 / R := add_le_add_left h3 _
+      _ = 275 / R + 3 / R ^ 3 := by
+        field_simp [ne_of_gt hRpos]
+        <;> ring
+      _ ≤ 275 / R + 3 / R := add_le_add_right h3 _
       _ = 278 / R := by ring
   have hbase := weak_cosine_live_area_residual_bound R hR n i a b
     Ua Ub hUa hUb ha hb
