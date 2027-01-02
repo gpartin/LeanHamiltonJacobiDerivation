@@ -50,7 +50,7 @@ theorem occupied_radial_full_tangent
 
 /-- The exact occupied history and the tangent of the translated WeakForce
 data coexist. The equality of the two representations' forces is open. -/
-theorem live_occupied_background_with_tangent :
+theorem live_occupied_background_with_translated_tangent :
     ∃ δ ∈ Ioc (0 : ℝ) 1, ∀ N, 0 < N → N ≤ δ →
       ∃ r : Site → ℝ,
         let ρ := fun i => LeanEinstein.FlatClock.RunningBody.bath +
