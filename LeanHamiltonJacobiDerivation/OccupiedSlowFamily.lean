@@ -111,5 +111,17 @@ theorem slow_cosine_exact_occupied_step (R : ℝ) (hR : 1 ≤ R)
   exact safe_band_exact_step (slowCosineProfile R)
     (slow_cosine_band R) (slow_cosine_radial_bound R hR) n
 
+/-- On this exact occupied family the local matter and common regulator
+clock-rate parameters are distinct. A one-phase ansatz cannot identify
+them by definition; a wave branch must be selected from the coupled tangent. -/
+theorem slow_cosine_two_clock_rates_separate (R : ℝ) (hR : 1 ≤ R)
+    (i : Site) :
+    100 < slowCosineProfile R i ^ 2 +
+      supportedPopulation 100 (slowCosineProfile R) i := by
+  have hf := (slow_cosine_band R i).1
+  have hp := (supported_population_safe_band (slowCosineProfile R)
+    (slow_cosine_band R) (slow_cosine_radial_bound R hR)).1 i
+  nlinarith
+
 end
 end LeanHamiltonJacobi
