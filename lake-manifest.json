@@ -3,10 +3,22 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
+      "url": "https://github.com/TauCetiProject/TauCeti",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "8da081f38942c3b2b4930ac863f772106d6ef9d8",
+      "name": "TauCeti",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "8da081f38942c3b2b4930ac863f772106d6ef9d8",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
       "type": "git",
       "url": "https://github.com/gpartin/C19Core.git",
-      "rev": "8a93eee2bf11813d8aabc2bec2dac035f96df7a2",
-      "inputRev": "8a93eee2bf11813d8aabc2bec2dac035f96df7a2",
+      "rev": "0604380407f4bf6806e378802ae226bcc0826383",
+      "inputRev": "0604380407f4bf6806e378802ae226bcc0826383",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -25,6 +37,30 @@
       "name": "LeanDiracDerivation",
       "manifestFile": "lake-manifest.json",
       "configFile": "lakefile.lean"
+    },
+    {
+      "type": "git",
+      "url": "https://github.com/gpartin/LeanGravityDerivation.git",
+      "rev": "ff9d52eeabd5286ad3f4b97b7c917200ec4720cb",
+      "inputRev": "ff9d52eeabd5286ad3f4b97b7c917200ec4720cb",
+      "subDir": null,
+      "scope": "",
+      "inherited": false,
+      "name": "LeanGravityDerivation",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "git",
+      "url": "https://github.com/gpartin/LeanWeakForceDerivation.git",
+      "rev": "d8ba2dafd24b23e7330913f88e50cec123049497",
+      "inputRev": "d8ba2dafd24b23e7330913f88e50cec123049497",
+      "subDir": null,
+      "scope": "",
+      "inherited": false,
+      "name": "LeanWeakForceDerivation",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
     },
     {
       "url": "https://github.com/leanprover-community/mathlib4",
