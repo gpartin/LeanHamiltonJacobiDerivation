@@ -17,15 +17,17 @@ open Stage1Native
 noncomputable section
 
 /-- The full native state with an arbitrary χ profile and zero matter field. -/
-def chiOnly (c : CubicSite → C3) : Field :=
+def chiOnly (c : SharedAction.CubicSite → C3) : Field :=
   ⟨fun _ => 0, c⟩
 
-theorem chiOnly_area_zero (c : CubicSite → C3) (x : CubicSite) :
+theorem chiOnly_area_zero (c : SharedAction.CubicSite → C3)
+    (x : SharedAction.CubicSite) :
     W (chiOnly c) x = 0 := by
   funext j
   fin_cases j <;> simp [W, chiOnly, wedge]
 
-theorem chiOnly_matter_gradient_zero (c : CubicSite → C3) (x : CubicSite) :
+theorem chiOnly_matter_gradient_zero (c : SharedAction.CubicSite → C3)
+    (x : SharedAction.CubicSite) :
     gradP (chiOnly c) x = 0 := by
   have hW : W (chiOnly c) = fun _ => 0 := by
     funext y
@@ -37,14 +39,16 @@ theorem chiOnly_matter_gradient_zero (c : CubicSite → C3) (x : CubicSite) :
 
 /-- The full exact step preserves Ψ = 0 while χ freely follows its own
 nonlinear restoring and C19 spring dynamics. -/
-theorem chiOnly_next_matter_zero (h : ℝ) (a b : CubicSite → C3) :
+theorem chiOnly_next_matter_zero (h : ℝ)
+    (a b : SharedAction.CubicSite → C3) :
     (next h (chiOnly a) (chiOnly b)).psi = fun _ => 0 := by
   funext x j
   simp [next, advance, chiOnly, chiOnly_matter_gradient_zero]
 
 /-- The same update satisfies the canonical Euler–Lagrange step for every
 input profile, including spatially varying profiles. -/
-theorem chiOnly_native_step (h : ℝ) (a b : CubicSite → C3) :
+theorem chiOnly_native_step (h : ℝ)
+    (a b : SharedAction.CubicSite → C3) :
     Step h (chiOnly a) (chiOnly b) (next h (chiOnly a) (chiOnly b)) :=
   next_step h (chiOnly a) (chiOnly b)
 
