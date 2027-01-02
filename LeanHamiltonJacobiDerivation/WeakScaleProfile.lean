@@ -54,7 +54,7 @@ theorem weak_cosine_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
   have hb := slow_cosine_neighbor_bound R hR i d
   apply (div_le_div_of_nonneg_right hb hR2pos.le).trans
   field_simp [ne_of_gt hRpos]
-  <;> ring
+  norm_num
 
 theorem weak_cosine_radial_decay (R : ℝ) (hR : 1 ≤ R) (i : Site) :
     |radialLaplacian infiniteGeometry (weakCosineProfile R) i| ≤
@@ -85,7 +85,6 @@ theorem weak_cosine_radial_decay (R : ℝ) (hR : 1 ≤ R) (i : Site) :
         norm_num [normalizedWeight, c19Weight, Fin.sum_univ_succ]
       rw [hs]
       field_simp [ne_of_gt hRpos]
-      <;> ring
 
 theorem weak_cosine_radial_bound (R : ℝ) (hR : 1 ≤ R) (i : Site) :
     |radialLaplacian infiniteGeometry (weakCosineProfile R) i| ≤ 4 := by
