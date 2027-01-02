@@ -374,5 +374,57 @@ theorem slow_cosine_matter_phase_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
       mul_le_mul_of_nonneg_left hrate (by norm_num)
     _ = 25 / R := by ring
 
+/-- At a fixed native tick the exact occupied matter carrier has a
+quantitative C19 link bound. Its time growth is explicit, so this theorem
+does not silently turn a finite-tick result into a long-time phase law. -/
+theorem slow_cosine_live_matter_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
+    (n : ℕ) (i : Site) (d : C19Neighbor) :
+    ‖Stage1Native.V2.clockAmplitude
+        (supportedPopulation 100 (slowCosineProfile R) i) (1 / 19)
+        (slowCosineProfile R i ^ 2 +
+          supportedPopulation 100 (slowCosineProfile R) i) n -
+      Stage1Native.V2.clockAmplitude
+        (supportedPopulation 100 (slowCosineProfile R)
+          (infiniteGeometry.neighbor i d)) (1 / 19)
+        (slowCosineProfile R (infiniteGeometry.neighbor i d) ^ 2 +
+          supportedPopulation 100 (slowCosineProfile R)
+            (infiniteGeometry.neighbor i d)) n‖ ≤
+      (275 * (n : ℝ) + 3) / R := by
+  let j := infiniteGeometry.neighbor i d
+  let q (x : Site) := supportedPopulation 100 (slowCosineProfile R) x
+  let k (x : Site) := slowCosineProfile R x ^ 2 + q x
+  have hsafe := supported_population_safe_band (slowCosineProfile R)
+    (slow_cosine_band R) (slow_cosine_radial_bound R hR)
+  have hki : 0 ≤ Stage1Native.V2.centeredPhaseRateSq (1 / 19) (k i) :=
+    hsafe.2.2 i
+  have hkj : 0 ≤ Stage1Native.V2.centeredPhaseRateSq (1 / 19) (k j) :=
+    hsafe.2.2 j
+  have hqhi := (supported_population_bounds (slowCosineProfile R)
+    (slow_cosine_band R) (slow_cosine_radial_bound R hR) i).2
+  have hsqrt : Real.sqrt (q i) ≤ 11 := by
+    have hq0 : 0 ≤ q i := hsafe.1 i
+    have hsq := Real.sq_sqrt hq0
+    nlinarith [Real.sqrt_nonneg (q i)]
+  have hphase :
+      ‖Stage1Native.V2.harmonicPhaseStep (1 / 19) (k i) -
+        Stage1Native.V2.harmonicPhaseStep (1 / 19) (k j)‖ ≤ 25 / R :=
+    slow_cosine_matter_phase_neighbor_bound R hR i d
+  have hamp : |Real.sqrt (q i) - Real.sqrt (q j)| ≤ 3 / R :=
+    slow_cosine_matter_amplitude_neighbor_bound R hR i d
+  have hcarrier := native_matter_clock_link (q i) (q j) (1 / 19)
+    (k i) (k j) n hki hkj
+  change ‖Stage1Native.V2.clockAmplitude (q i) (1 / 19) (k i) n -
+    Stage1Native.V2.clockAmplitude (q j) (1 / 19) (k j) n‖ ≤
+      (275 * (n : ℝ) + 3) / R
+  calc
+    _ ≤ (n : ℝ) * Real.sqrt (q i) *
+          ‖Stage1Native.V2.harmonicPhaseStep (1 / 19) (k i) -
+            Stage1Native.V2.harmonicPhaseStep (1 / 19) (k j)‖ +
+          |Real.sqrt (q i) - Real.sqrt (q j)| := hcarrier
+    _ ≤ (n : ℝ) * 11 * (25 / R) + 3 / R := by
+      have hRpos : 0 < R := by linarith
+      gcongr <;> first | assumption | positivity
+    _ = (275 * (n : ℝ) + 3) / R := by ring
+
 end
 end LeanHamiltonJacobi
