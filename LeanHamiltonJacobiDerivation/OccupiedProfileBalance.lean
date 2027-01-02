@@ -43,15 +43,16 @@ theorem supported_rotating_step (h K : ℝ) (f : Site → ℝ)
     (hp : ∀ i, 0 ≤ V2.centeredPhaseRateSq h
       (f i ^ 2 + supportedPopulation K f i)) (n : ℕ) :
     let q := rotatingLayers h K f (supportedPopulation K f)
-    LeanEinstein.EulerStepForSitePotential (LeanEinstein.incidentPotential infiniteGeometry)
+    LeanEinstein.EulerStepForSitePotential
+      (LeanEinstein.Stage1.incidentPotential infiniteGeometry)
       1 h (q n) (q (n + 1)) (q (n + 2)) := by
   change LeanEinstein.EulerStepForSitePotential
-    (LeanEinstein.incidentPotential infiniteGeometry) 1 h
+    (LeanEinstein.Stage1.incidentPotential infiniteGeometry) 1 h
     (rotatingLayers h K f (supportedPopulation K f) n)
     (rotatingLayers h K f (supportedPopulation K f) (n + 1))
     (rotatingLayers h K f (supportedPopulation K f) (n + 2))
   rw [← show LeanEinstein.FlatClock.incident 19 =
-      LeanEinstein.incidentPotential infiniteGeometry from
+      LeanEinstein.Stage1.incidentPotential infiniteGeometry from
     funext fun q => funext fun i => funext fun p => funext fun c =>
       LeanEinstein.Stage1.incident_is_native q i p c]
   exact (LeanEinstein.FlatClock.flat_rotating_step_iff 19 h K hh f
