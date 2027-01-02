@@ -103,7 +103,6 @@ theorem slow_cosine_radial_decay (R : ℝ) (hR : 1 ≤ R) (i : Site) :
         norm_num [normalizedWeight, c19Weight, Fin.sum_univ_succ]
       rw [hs]
       field_simp
-      ring
 
 theorem slow_cosine_radial_bound (R : ℝ) (hR : 1 ≤ R) (i : Site) :
     |radialLaplacian infiniteGeometry (slowCosineProfile R) i| ≤ 4 := by
