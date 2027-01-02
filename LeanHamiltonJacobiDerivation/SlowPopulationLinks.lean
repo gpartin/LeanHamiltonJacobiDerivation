@@ -134,5 +134,43 @@ theorem slow_cosine_well_link (R : ℝ) (hR : 1 ≤ R)
     _ = (3 / (19 : ℝ) ^ 8 * (5 * 37 ^ 4) * (19 / 2)) / R := by ring
     _ ≤ 1 / R := div_le_div_of_nonneg_right hc hRpos.le
 
+/-- Matter occupation is calculated by the exact χ balance, and both of
+its varying terms have a native inverse-scale neighbor bound. -/
+theorem slow_cosine_population_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
+    (i : Site) (d : C19Neighbor) :
+    |supportedPopulation 100 (slowCosineProfile R) i -
+      supportedPopulation 100 (slowCosineProfile R)
+        (infiniteGeometry.neighbor i d)| ≤ 3 / R := by
+  let j := infiniteGeometry.neighbor i d
+  let A (k : Site) : ℝ :=
+    3 * (361 - slowCosineProfile R k ^ 2) ^ 5 / 19 ^ 8
+  let B (k : Site) : ℝ :=
+    12 * radialLaplacian infiniteGeometry (slowCosineProfile R) k /
+      slowCosineProfile R k
+  have hform (k : Site) :
+      supportedPopulation 100 (slowCosineProfile R) k =
+        100 + A k - B k := by
+    dsimp [supportedPopulation, A, B]
+    ring
+  have hA : |A i - A j| ≤ 1 / R :=
+    slow_cosine_well_link R hR i d
+  have hBi : |B i| ≤ 1 / R :=
+    slow_cosine_population_radial_correction R hR i
+  have hBj : |B j| ≤ 1 / R :=
+    slow_cosine_population_radial_correction R hR j
+  have hB : |B i - B j| ≤ 2 / R := by
+    calc
+      _ ≤ |B i| + |B j| := abs_sub_le _ _
+      _ ≤ 1 / R + 1 / R := add_le_add hBi hBj
+      _ = 2 / R := by ring
+  rw [hform i, hform j]
+  have heq : (100 + A i - B i) - (100 + A j - B j) =
+      (A i - A j) - (B i - B j) := by ring
+  rw [heq]
+  calc
+    _ ≤ |A i - A j| + |B i - B j| := abs_sub_le _ _
+    _ ≤ 1 / R + 2 / R := add_le_add hA hB
+    _ = 3 / R := by ring
+
 end
 end LeanHamiltonJacobi
