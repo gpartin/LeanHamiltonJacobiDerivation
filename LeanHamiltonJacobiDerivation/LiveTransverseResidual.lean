@@ -46,7 +46,8 @@ theorem live_transverse_area_residual (g : LeanDirac.C19Lattice Site)
   have hsub : spectralRulerForce g (fun j => p j * b j - c j * a j) i =
       spectralRulerForce g (fun j => p j * b j) i -
       spectralRulerForce g (fun j => c j * a j) i := by
-    simp only [spectralRulerForce, Complex.real_smul, Finset.sum_sub_distrib]
+    simp only [spectralRulerForce, Complex.real_smul]
+    rw [← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro d _
     ring
