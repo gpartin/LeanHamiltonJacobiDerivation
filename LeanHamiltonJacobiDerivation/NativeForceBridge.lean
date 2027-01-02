@@ -12,7 +12,7 @@ This connects the two source encodings without changing their native action.
 namespace LeanHamiltonJacobi
 
 open Stage1Native Stage1Native.SharedAction
-open C19Core.CoarseGraining
+open C19Core.CoarseGraining LeanDirac
 
 noncomputable section
 
@@ -59,7 +59,10 @@ theorem native_vector_stencil_matter_component (v : VectorLayer Site)
       ∑ d : C19Neighbor,
         (2 * LeanDirac.c19Weight d : ℝ) •
           ((v (asDiracGeometry.neighbor i d)).1 k - (v i).1 k) := by
-  simp [vectorStencil, Finset.sum_apply, Pi.smul_apply, Pi.sub_apply]
+  let eval : SiteVector →L[ℝ] ℂ := (ContinuousLinearMap.proj k).comp
+    (ContinuousLinearMap.fst ℝ C3 C3)
+  change eval (vectorStencil asDiracGeometry v i) = _
+  simp [vectorStencil, map_sum, eval, Complex.real_smul]
 
 theorem native_vector_stencil_regulator_component (v : VectorLayer Site)
     (i : Site) (k : Fin 3) :
@@ -67,7 +70,10 @@ theorem native_vector_stencil_regulator_component (v : VectorLayer Site)
       ∑ d : C19Neighbor,
         (2 * LeanDirac.c19Weight d : ℝ) •
           ((v (asDiracGeometry.neighbor i d)).2 k - (v i).2 k) := by
-  simp [vectorStencil, Finset.sum_apply, Pi.smul_apply, Pi.sub_apply]
+  let eval : SiteVector →L[ℝ] ℂ := (ContinuousLinearMap.proj k).comp
+    (ContinuousLinearMap.snd ℝ C3 C3)
+  change eval (vectorStencil asDiracGeometry v i) = _
+  simp [vectorStencil, map_sum, eval, Complex.real_smul]
 
 theorem native_area_stencil_bridge (q : LeanEinstein.V37Substrate.State Site)
     (i : Site) (k : Fin 3) :
@@ -77,7 +83,7 @@ theorem native_area_stencil_bridge (q : LeanEinstein.V37Substrate.State Site)
   rw [native_vector_stencil_matter_component]
   have h := doubled_stencil_is_negative_laplacian
     (fun j => LeanEinstein.V37Substrate.wedge (q.chi j) (q.psi j) k) i
-  simpa [channels, vectorLayer, asDiracLayer,
+  simpa [channels, vectorLayer, asDiracLayer, atSite,
     native_wedge_agrees, LeanEinstein.Stage1.InfiniteDynamics.areaLap,
     LeanEinstein.Stage1.InfiniteDynamics.lap,
     LeanEinstein.Stage1.InfiniteDynamics.W] using h
@@ -90,7 +96,7 @@ theorem native_regulator_stencil_bridge (q : LeanEinstein.V37Substrate.State Sit
   rw [native_vector_stencil_regulator_component]
   have h := doubled_stencil_is_negative_laplacian
     (fun j => q.chi j k) i
-  simpa [channels, vectorLayer, asDiracLayer,
+  simpa [channels, vectorLayer, asDiracLayer, atSite,
     LeanEinstein.Stage1.InfiniteDynamics.lap] using h
 
 theorem native_channel_stencil_pair (q : LeanEinstein.V37Substrate.State Site)
@@ -116,7 +122,7 @@ theorem native_matter_force_bridge (q : LeanEinstein.V37Substrate.State Site)
   unfold vectorForce
   rw [native_channel_stencil_pair]
   fin_cases k <;> simp [vectorForce, localForce, transportResponse, vectorLayer,
-    asDiracLayer, LeanDirac.onsiteGradient,
+    asDiracLayer, atSite, stateOfLayer, onsiteGradient,
     LeanEinstein.Stage1.InfiniteDynamics.gradP,
     LeanEinstein.Stage1.InfiniteDynamics.matterGradient,
     LeanEinstein.Stage1.InfiniteDynamics.adj,
@@ -134,7 +140,7 @@ theorem native_regulator_force_bridge (q : LeanEinstein.V37Substrate.State Site)
   unfold vectorForce
   rw [native_channel_stencil_pair]
   fin_cases k <;> simp [localForce, transportResponse, vectorLayer,
-    asDiracLayer, LeanDirac.onsiteGradient,
+    asDiracLayer, atSite, stateOfLayer, onsiteGradient,
     LeanEinstein.Stage1.InfiniteDynamics.gradC,
     LeanEinstein.Stage1.InfiniteDynamics.regulatorGradient,
     LeanEinstein.Stage1.InfiniteDynamics.adj,
