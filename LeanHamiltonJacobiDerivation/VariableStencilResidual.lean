@@ -60,7 +60,9 @@ theorem variable_c19_residual_bound (g : C19Lattice Site)
       · exact hu d
     _ = 24 * δ * U := by
       rw [← Finset.sum_mul, ← Finset.sum_mul]
-      rw [C19Core.CoarseGraining.weights_sum]
+      have hs : (∑ d : C19Neighbor, c19Weight d) = (24 : ℝ) := by
+        norm_num [Stage1Native.c19Weight, Fin.sum_univ_succ]
+      rw [hs]
 
 end
 end LeanHamiltonJacobi
