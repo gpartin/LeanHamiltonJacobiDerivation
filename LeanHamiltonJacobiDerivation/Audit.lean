@@ -12,6 +12,7 @@ import LeanHamiltonJacobiDerivation.OccupiedSlowFamily
 import LeanHamiltonJacobiDerivation.LiveForceTangent
 import LeanHamiltonJacobiDerivation.SlowProfileTransportResidual
 import LeanHamiltonJacobiDerivation.AlignedTransverseChannels
+import LeanHamiltonJacobiDerivation.CoupledTransverseSymbol
 
 #print axioms LeanHamiltonJacobi.native_rate_squared_nonnegative
 #print axioms LeanHamiltonJacobi.native_characteristic_error
@@ -50,6 +51,8 @@ import LeanHamiltonJacobiDerivation.AlignedTransverseChannels
 #print axioms LeanHamiltonJacobi.aligned_transverse_spring_stencil
 #print axioms LeanHamiltonJacobi.aligned_transverse_matter_force
 #print axioms LeanHamiltonJacobi.aligned_transverse_regulator_force
+#print axioms LeanHamiltonJacobi.aligned_matter_mode_symbol
+#print axioms LeanHamiltonJacobi.aligned_regulator_mode_symbol
 #print axioms LeanHamiltonJacobi.supported_population_safe_band
 #print axioms LeanHamiltonJacobi.safe_band_exact_step
 #print axioms LeanHamiltonJacobi.slow_cosine_exact_occupied_step
