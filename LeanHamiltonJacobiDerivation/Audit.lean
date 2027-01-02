@@ -23,6 +23,7 @@ import LeanHamiltonJacobiDerivation.VariableStencilResidual
 #print axioms LeanHamiltonJacobi.supported_rotating_step
 #print axioms LeanHamiltonJacobi.occupied_profile_native_step
 #print axioms LeanHamiltonJacobi.live_occupied_radial_background
+#print axioms LeanHamiltonJacobi.screened_body_uniform_small_source
 #print axioms LeanHamiltonJacobi.occupied_radial_full_tangent
 #print axioms LeanHamiltonJacobi.live_occupied_background_with_tangent
 #print axioms LeanHamiltonJacobi.variable_c19_product_residual

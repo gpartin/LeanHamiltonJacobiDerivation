@@ -58,5 +58,34 @@ theorem live_occupied_radial_background :
     (fun i => LeanEinstein.FlatClock.RunningBody.bath +
       LeanEinstein.V37EightSiteScreening.matter N i) hsteps
 
+/-- The exact screened profile from the gravity provider flattens uniformly
+as its native source population tends to zero. This quantifies why that
+particular small-source limit alone cannot retain a finite variable clock. -/
+theorem screened_body_uniform_small_source :
+    ∃ δ ∈ Ioc (0 : ℝ) 1, ∀ N, 0 < N → N ≤ δ →
+      ∃ r : Site → ℝ,
+        (∀ i, |r i - 10| ≤ N) ∧
+        (∀ i, load 19
+          (fun j => LeanEinstein.FlatClock.RunningBody.bath +
+            LeanEinstein.V37EightSiteScreening.matter N j) r i = 0) := by
+  obtain ⟨δ, hδ, hprofile⟩ := LeanEinstein.FlatClock.RunningBody.profile
+  refine ⟨δ, hδ, ?_⟩
+  intro N hN hsmall
+  obtain ⟨u, box, row⟩ := hprofile N hN hsmall
+  refine ⟨fun i => 10 - u i, ?_, row⟩
+  intro i
+  have hR := LeanEinstein.lattice_radius_nonnegative i
+  have hW : LeanEinstein.FlatClock.RunningBody.W i ≤ 1 := by
+    unfold LeanEinstein.FlatClock.RunningBody.W
+    have hbase : 0 ≤ 16 / (16 + LeanEinstein.latticeRadius i) := by positivity
+    have hle : 16 / (16 + LeanEinstein.latticeRadius i) ≤ 1 :=
+      (div_le_one (by positivity)).2 (by linarith)
+    exact pow_le_one₀ hbase hle
+  have hu : u i ≤ N :=
+    (box i).2.trans (mul_le_of_le_one_right hN.le hW)
+  have heq : (10 - u i) - 10 = -u i := by ring
+  rw [heq, abs_neg, abs_of_nonneg (box i).1]
+  exact hu
+
 end
 end LeanHamiltonJacobi
