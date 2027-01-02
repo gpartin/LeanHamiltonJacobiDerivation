@@ -4,3 +4,4 @@ import LeanHamiltonJacobiDerivation.LiveChiBackground
 import LeanHamiltonJacobiDerivation.VariableMatterTangent
 import LeanHamiltonJacobiDerivation.OccupiedProfileBalance
 import LeanHamiltonJacobiDerivation.LiveOccupiedProfile
+import LeanHamiltonJacobiDerivation.OccupiedFullTangent

@@ -51,6 +51,18 @@
       "configFile": "lakefile.toml"
     },
     {
+      "type": "git",
+      "url": "https://github.com/gpartin/LeanWeakForceDerivation.git",
+      "rev": "d8ba2dafd24b23e7330913f88e50cec123049497",
+      "inputRev": "d8ba2dafd24b23e7330913f88e50cec123049497",
+      "subDir": null,
+      "scope": "",
+      "inherited": false,
+      "name": "LeanWeakForceDerivation",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    },
+    {
       "url": "https://github.com/leanprover-community/mathlib4",
       "type": "git",
       "subDir": null,

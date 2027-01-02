@@ -4,6 +4,7 @@ import LeanHamiltonJacobiDerivation.LiveChiBackground
 import LeanHamiltonJacobiDerivation.VariableMatterTangent
 import LeanHamiltonJacobiDerivation.OccupiedProfileBalance
 import LeanHamiltonJacobiDerivation.LiveOccupiedProfile
+import LeanHamiltonJacobiDerivation.OccupiedFullTangent
 
 #print axioms LeanHamiltonJacobi.native_rate_squared_nonnegative
 #print axioms LeanHamiltonJacobi.native_characteristic_error
@@ -21,3 +22,5 @@ import LeanHamiltonJacobiDerivation.LiveOccupiedProfile
 #print axioms LeanHamiltonJacobi.supported_rotating_step
 #print axioms LeanHamiltonJacobi.occupied_profile_native_step
 #print axioms LeanHamiltonJacobi.live_occupied_radial_background
+#print axioms LeanHamiltonJacobi.occupied_radial_full_tangent
+#print axioms LeanHamiltonJacobi.live_occupied_background_with_tangent

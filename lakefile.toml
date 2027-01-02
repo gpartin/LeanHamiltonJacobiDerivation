@@ -23,3 +23,8 @@ rev = "ff9d52eeabd5286ad3f4b97b7c917200ec4720cb"
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
 rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+
+[[require]]
+name = "LeanWeakForceDerivation"
+git = "https://github.com/gpartin/LeanWeakForceDerivation.git"
+rev = "d8ba2dafd24b23e7330913f88e50cec123049497"

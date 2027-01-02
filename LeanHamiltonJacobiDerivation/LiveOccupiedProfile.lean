@@ -46,7 +46,7 @@ theorem live_occupied_radial_background :
           LeanEinstein.V37EightSiteScreening.matter N i
         LeanEinstein.Stage1.FreelyEvolves (1 / 19)
           (rotatingLayers (1 / 19) 0 r ρ) ∧
-        (∀ i ∈ exteriorUnitCore, r i < 10) ∧
+        (∀ (i : Site), i ∈ exteriorUnitCore → r i < 10) ∧
         Tendsto r cofinite (𝓝 10) := by
   obtain ⟨δ, hδ, hbody⟩ := LeanEinstein.FlatClock.RunningBody.fixed_bath_body
   refine ⟨δ, hδ, ?_⟩
