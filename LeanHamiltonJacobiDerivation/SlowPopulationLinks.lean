@@ -256,11 +256,11 @@ theorem slow_cosine_matter_amplitude_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
     |Real.sqrt (supportedPopulation 100 (slowCosineProfile R) i) -
       Real.sqrt (supportedPopulation 100 (slowCosineProfile R)
         (infiniteGeometry.neighbor i d))| ≤ 3 / R := by
-  have hi := (supported_population_safe_band (slowCosineProfile R)
-    (slow_cosine_band R) (slow_cosine_radial_bound R hR)).1 i
-  have hj := (supported_population_safe_band (slowCosineProfile R)
-    (slow_cosine_band R) (slow_cosine_radial_bound R hR)).1
-      (infiniteGeometry.neighbor i d)
+  have hi := (supported_population_bounds (slowCosineProfile R)
+    (slow_cosine_band R) (slow_cosine_radial_bound R hR) i).1
+  have hj := (supported_population_bounds (slowCosineProfile R)
+    (slow_cosine_band R) (slow_cosine_radial_bound R hR)
+      (infiniteGeometry.neighbor i d)).1
   exact (sqrt_link_le_original_link (by linarith [hi])
     (by linarith [hj])).trans
       (slow_cosine_population_neighbor_bound R hR i d)
