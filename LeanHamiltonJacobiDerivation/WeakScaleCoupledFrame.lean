@@ -1,0 +1,126 @@
+import LeanHamiltonJacobiDerivation.WeakScaleTimeFrame
+
+/-!
+# Shared area channel in the two live rotating frames
+
+The exact occupied Ψ and χ clocks differ. Rotating a transverse test
+amplitude with each background field makes their exterior-area response
+share a single envelope, while the native C19 stencil retains its
+derived site-clock link factor.
+-/
+
+namespace LeanHamiltonJacobi
+
+open Stage1Native Stage1Native.SharedAction
+open C19Core.CoarseGraining
+
+noncomputable section
+
+def weakChiPhase (n : ℕ) : ℂ :=
+  Stage1Native.V2.harmonicPhaseStep (1 / 19) 100 ^ n
+
+theorem weak_chi_phase_unit (n : ℕ) :
+    Complex.normSq (weakChiPhase n) = 1 := by
+  have hk : 0 ≤ Stage1Native.V2.centeredPhaseRateSq (1 / 19) 100 := by
+    norm_num [Stage1Native.V2.centeredPhaseRateSq]
+  unfold weakChiPhase
+  rw [map_pow, (Stage1Native.V2.harmonic_phase_step_laws _ _ hk).1,
+    one_pow]
+
+def weakAreaEnvelope (R : ℝ) (A B : Site → ℂ) (i : Site) : ℂ :=
+  (Real.sqrt (supportedPopulation 100 (weakCosineProfile R) i) : ℂ) *
+    B i - (weakCosineProfile R i : ℂ) * A i
+
+/-- The χ transverse onsite rate differs from its common exact carrier
+only by the original C19 radial spring. The weak profile makes that
+remainder inverse-cubic; it is not an independent mass or optical term. -/
+theorem weak_chi_transverse_onsite_defect (R : ℝ) (hR : 1 ≤ R)
+    (i : Site) :
+    |supportedPopulation 100 (weakCosineProfile R) i +
+      calibrationWell (weakCosineProfile R i ^ 2) - 100| ≤
+      1 / R ^ 3 := by
+  have heq : supportedPopulation 100 (weakCosineProfile R) i +
+      calibrationWell (weakCosineProfile R i ^ 2) - 100 =
+      -(12 * radialLaplacian infiniteGeometry
+        (weakCosineProfile R) i / weakCosineProfile R i) := by
+    dsimp [supportedPopulation, calibrationWell]
+    ring
+  rw [heq, abs_neg]
+  exact weak_cosine_population_radial_correction R hR i
+
+/-- Both background fields and both perturbations enter the same native
+exterior-area combination. The carrier product is derived by substitution
+into the already established aligned transverse channel. -/
+theorem weak_area_carrier_factor (R : ℝ) (n : ℕ)
+    (A B : Site → ℂ) (i : Site) :
+    weakCosineMatterCarrier R n i * (weakChiPhase n * B i) -
+      weakCosineChiCarrier R n i *
+        (weakCosineMatterPhase R n i * A i) =
+      weakChiPhase n * weakCosineMatterPhase R n i *
+        weakAreaEnvelope R A B i := by
+  simp [weakCosineMatterCarrier, weakCosineChiCarrier,
+    weakCosineMatterPhase, weakChiPhase, weakAreaEnvelope,
+    Stage1Native.V2.clockAmplitude]
+  ring
+
+/-- After removing the two separate native clocks, the exact area
+stencil contains the previously derived matter-clock C19 connection.
+No gauge link or frozen coefficient is added. -/
+theorem weak_area_stencil_two_clock_frame
+    (R : ℝ) (hR : 1 ≤ R) (n : ℕ)
+    (A B : Site → ℂ) (i : Site) :
+    star (weakCosineMatterPhase R n i) * star (weakChiPhase n) *
+      spectralRulerForce asDiracGeometry
+        (fun j => weakCosineMatterCarrier R n j *
+            (weakChiPhase n * B j) -
+          weakCosineChiCarrier R n j *
+            (weakCosineMatterPhase R n j * A j)) i =
+      spectralRulerForce asDiracGeometry (weakAreaEnvelope R A B) i -
+        ∑ d : LeanDirac.C19Neighbor,
+          ((2 * LeanDirac.c19Weight d : ℝ) : ℂ) *
+            (1 - star (weakCosineMatterPhase R n i) *
+              weakCosineMatterPhase R n
+                (asDiracGeometry.neighbor i d)) *
+              weakAreaEnvelope R A B
+                (asDiracGeometry.neighbor i d) := by
+  have hfun :
+      (fun j => weakCosineMatterCarrier R n j *
+          (weakChiPhase n * B j) -
+        weakCosineChiCarrier R n j *
+          (weakCosineMatterPhase R n j * A j)) =
+      (fun j => weakChiPhase n *
+        (weakCosineMatterPhase R n j * weakAreaEnvelope R A B j)) := by
+    funext j
+    exact weak_area_carrier_factor R n A B j
+  have hy : star (weakChiPhase n) * weakChiPhase n = 1 := by
+    have hyu := weak_chi_phase_unit n
+    simpa [mul_comm, hyu] using Complex.mul_conj (weakChiPhase n)
+  calc
+    star (weakCosineMatterPhase R n i) * star (weakChiPhase n) *
+        spectralRulerForce asDiracGeometry
+          (fun j => weakCosineMatterCarrier R n j *
+              (weakChiPhase n * B j) -
+            weakCosineChiCarrier R n j *
+              (weakCosineMatterPhase R n j * A j)) i =
+      star (weakCosineMatterPhase R n i) *
+        spectralRulerForce asDiracGeometry
+          (fun j => weakCosineMatterPhase R n j *
+            weakAreaEnvelope R A B j) i := by
+      rw [hfun, spectral_const_mul]
+      rw [show star (weakCosineMatterPhase R n i) *
+          star (weakChiPhase n) *
+          (weakChiPhase n *
+            spectralRulerForce asDiracGeometry
+              (fun j => weakCosineMatterPhase R n j *
+                weakAreaEnvelope R A B j) i) =
+          star (weakCosineMatterPhase R n i) *
+            spectralRulerForce asDiracGeometry
+              (fun j => weakCosineMatterPhase R n j *
+                weakAreaEnvelope R A B j) i by
+        rw [← mul_assoc, hy, one_mul]]
+    _ = _ := exact_site_carrier_connection asDiracGeometry
+      (weakCosineMatterPhase R n) (weakAreaEnvelope R A B) i
+      (weak_cosine_matter_phase_unit R hR n i)
+
+end
+end LeanHamiltonJacobi

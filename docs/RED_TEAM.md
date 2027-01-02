@@ -1,6 +1,6 @@
 # Top-down red-team review
 
-Reviewed owner main `d8590f8`, the occupied research branch through `ea1701f`, and the hosted build and axiom audit receipts cited below. The sitewise temporal factorization remains pending verification.
+Reviewed owner main `d8590f8`, the occupied research branch through `ddb3469`, and the hosted build and axiom audit receipts cited below. The two-clock shared-area identity remains pending verification.
 
 1. **Action connection.** `native_rate_is_action_hessian` identifies the named rate with the pinned Dirac action-Hessian mode square by definitional equality. The native mass is `chi0`, inherited from the canonical action; it is not a fitted Hamilton–Jacobi coefficient. The Dirac provider predates the newest Core revision, so its exact shared-action compatibility remains a tracked import assumption rather than a new proof in this repository.
 2. **Spatial approximation.** `native_characteristic_error` uses C19Core's fourth-order remainder theorem under an explicit small-momentum condition. It is a local resolved-symbol estimate, not convergence of a moving packet or a high-frequency eikonal limit.
@@ -52,4 +52,8 @@ The scoped theorems compile without new axioms. The **critical full-derivation g
 28. **Weak-scale phase accumulation.** The exact background Ψ clock phase differs by at most `25/R` across one native C19 link for `n ≤ R²`; build and axiom audit passed at `574c113`. This prevents the background-carrier link from becoming order one on the chosen slow interval. It does not control the evolution of a separate perturbation, its own phase, or its feedback on χ.
 
 29. **Weak-scale reciprocal area.** Both exact live carrier links and their reciprocal C19 area correction passed at `ea1701f`. For `n ≤ R²` and neighbor perturbation amplitudes bounded by `Ua` and `Ub`, the area remainder is at most `48·(278 Ub/R + Ua/(4R³))`. The amplitude bounds are hypotheses, not proved for a solution. The theorem covers the spatial area channel only; it cannot close the time-side residual or control the coupled live evolution.
+
+30. **Sitewise centered time.** The exact matter-clock factorization and cancellation of its local restoring rate passed at `ddb3469`. It is applied at each site because the family has different matter clocks across sites. The proof retains both centered second and first time differences and does not supply continuum derivatives or a packet solution. The χ equation and the coupling between the two time frames still have to be assembled and bounded.
+
+31. **Branch-selection caution.** The frozen squared-rate gap cannot be used as the slow occupied-frame gap. Removing each field's own nonzero native carrier can put both phase envelopes at zero slow frequency when spatial momentum is zero. This is a structural warning from the exact clock map, not yet a Lean theorem about the full time-dependent coupled spectrum. A scalar Hamilton–Jacobi branch requires its own isolation and stability proof away from any degeneracy.
 
