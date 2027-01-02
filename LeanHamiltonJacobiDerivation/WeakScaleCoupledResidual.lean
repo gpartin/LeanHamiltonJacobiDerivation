@@ -104,12 +104,10 @@ theorem weak_matter_full_frame_residual (R : ℝ) (hR : 1 ≤ R)
     _ = star phase * weakMatterRawTime R A n i +
         h ^ 2 * k * A (n + 1) i +
         h ^ 2 * ((weakCosineProfile R i : ℂ) / 361) * E := by
-      rw [← htime]
-      ring
+      rw [← htime] <;> ring
     _ = star phase * weakMatterRawTime R A n i -
         h ^ 2 * (star phase * weakMatterNativeForce R A B (n + 1) i) := by
-      rw [hforce]
-      ring
+      rw [hforce] <;> ring
     _ = _ := by ring
 
 def weakChiRawTime (B : ℕ → Site → ℂ) (n : ℕ) (i : Site) : ℂ :=
@@ -195,13 +193,10 @@ theorem weak_chi_full_frame_residual (R : ℝ) (hR : 1 ≤ R)
   calc
     _ = star y * weakChiRawTime B n i +
         h ^ 2 * k * B (n + 1) i - h ^ 2 * source := by
-      rw [← htime]
-      dsimp [source]
-      ring
+      rw [← htime] <;> (dsimp [source]; ring)
     _ = star y * weakChiRawTime B n i -
         h ^ 2 * (star y * weakChiNativeForce R A B (n + 1) i) := by
-      rw [hforce]
-      ring
+      rw [hforce] <;> ring
     _ = _ := by ring
 
 end
