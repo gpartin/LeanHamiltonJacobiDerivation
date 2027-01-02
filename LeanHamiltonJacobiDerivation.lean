@@ -18,3 +18,4 @@ import LeanHamiltonJacobiDerivation.RotatingSlowLinks
 import LeanHamiltonJacobiDerivation.SlowPopulationLinks
 import LeanHamiltonJacobiDerivation.SlowLiveAreaResidual
 import LeanHamiltonJacobiDerivation.LiveCenteredTangent
+import LeanHamiltonJacobiDerivation.CoRotatingC19
