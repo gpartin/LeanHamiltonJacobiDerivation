@@ -1,6 +1,7 @@
 import LeanHamiltonJacobiDerivation.NativeCharacteristic
 import LeanHamiltonJacobiDerivation.UniformPhase
 import LeanHamiltonJacobiDerivation.LiveChiBackground
+import LeanHamiltonJacobiDerivation.VariableMatterTangent
 
 #print axioms LeanHamiltonJacobi.native_rate_squared_nonnegative
 #print axioms LeanHamiltonJacobi.native_characteristic_error
@@ -13,3 +14,4 @@ import LeanHamiltonJacobiDerivation.LiveChiBackground
 #print axioms LeanHamiltonJacobi.chiOnly_matter_gradient_zero
 #print axioms LeanHamiltonJacobi.chiOnly_next_matter_zero
 #print axioms LeanHamiltonJacobi.chiOnly_native_step
+#print axioms LeanHamiltonJacobi.matter_force_exact_split
