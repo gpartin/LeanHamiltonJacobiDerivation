@@ -172,5 +172,52 @@ theorem slow_cosine_four_site_phase_loop
     (slow_cosine_matter_phase_unit R hR n k)
     (slow_cosine_matter_phase_unit R hR n l)
 
+theorem slow_cosine_matter_phase_norm (R : ℝ) (hR : 1 ≤ R)
+    (n : ℕ) (i : Site) :
+    ‖slowCosineMatterPhase R n i‖ = 1 := by
+  have hsq := slow_cosine_matter_phase_unit R hR n i
+  rw [Complex.normSq_eq_norm_sq] at hsq
+  nlinarith [norm_nonneg (slowCosineMatterPhase R n i)]
+
+/-- Although a connection can accumulate finite phase across many ticks,
+its change during one native tick is controlled by the inverse background
+scale. This is the time-slow coefficient needed for a future adiabatic gate. -/
+theorem slow_cosine_phase_connection_tick_drift
+    (R : ℝ) (hR : 1 ≤ R) (n : ℕ) (i : Site)
+    (d : LeanDirac.C19Neighbor) :
+    ‖(star (slowCosineMatterPhase R (n + 1) i) *
+        slowCosineMatterPhase R (n + 1)
+          (asDiracGeometry.neighbor i d)) -
+      (star (slowCosineMatterPhase R n i) *
+        slowCosineMatterPhase R n
+          (asDiracGeometry.neighbor i d))‖ ≤ 25 / R := by
+  let j := asDiracGeometry.neighbor i d
+  let step (x : Site) := Stage1Native.V2.harmonicPhaseStep (1 / 19)
+    (slowCosineProfile R x ^ 2 +
+      supportedPopulation 100 (slowCosineProfile R) x)
+  let z (m : ℕ) (x : Site) := slowCosineMatterPhase R m x
+  have hrec (x : Site) : z (n + 1) x = z n x * step x := by
+    dsimp [z, slowCosineMatterPhase, step]
+    rw [pow_succ]
+  have heq :
+      (star (z (n + 1) i) * z (n + 1) j) -
+        (star (z n i) * z n j) =
+      (star (z n i) * z n j) *
+        (star (step i) * step j - 1) := by
+    rw [hrec i, hrec j, star_mul]
+    ring
+  have hnorm : ‖star (z n i) * z n j‖ = 1 := by
+    rw [norm_mul, norm_star]
+    simp only [z, slow_cosine_matter_phase_norm R hR n,
+      one_mul]
+  have hstep : ‖1 - star (step i) * step j‖ ≤ 25 / R := by
+    simpa only [j, step, slowCosineMatterPhase, pow_one,
+      Nat.cast_one, mul_one] using
+      (slow_cosine_phase_connection_defect_bound R hR 1 i d)
+  change ‖(star (z (n + 1) i) * z (n + 1) j) -
+    (star (z n i) * z n j)‖ ≤ 25 / R
+  rw [heq, norm_mul, hnorm, one_mul, norm_sub_rev]
+  exact hstep
+
 end
 end LeanHamiltonJacobi

@@ -76,7 +76,22 @@ The connection-defect norm identity and finite-tick `25n/R` bound passed build a
 
 `FrozenEigenbranches` solves the characteristic polynomial of the reciprocal two-channel symbol with its off-diagonal area coupling and applies the occupied diagonal-gap theorem to both branches. Its build and axiom audit passed on [run 53268291839](https://github.com/gpartin/LeanHamiltonJacobiDerivation/actions/runs/53268291839) at `c221d66`. This is a local frozen diagnostic: its gap is not a time-uniform isolated band on the rotating live history.
 
-An exact four-link loop identity is also drafted for the clock-derived connection: neighboring phase comparisons telescope around a closed loop. This checks that the exposed phase factor is a pure site-clock comparison rather than an inserted independent gauge curvature. It awaits hosted Lean verification and does not eliminate the time-dependent phase gradient needed by Stage 4.
+An exact four-link loop identity for the clock-derived connection passed the [hosted Lean build and proof audit](https://github.com/gpartin/LeanHamiltonJacobiDerivation/actions/runs/53268803210). Neighboring phase comparisons telescope around a closed loop. This checks that the exposed phase factor is a pure site-clock comparison rather than an inserted independent gauge curvature; it does not eliminate the time-dependent phase gradient needed by Stage 4.
+
+A further draft estimates the connection's change from one native tick to the next by `25/R`, even though its value after `n` ticks may differ from one by `25n/R`. This separates a slowly changing coefficient from a uniformly small coefficient and gives a concrete input for a future coupled adiabatic or energy estimate. It awaits hosted verification.
+
+## Current stage verdict
+
+| Stage | Verdict | Claim boundary |
+| --- | --- | --- |
+| 1. Native symbol | Passed | Exact C19 action handoff and native symbol only. |
+| 2. Uniform phase | Passed | Homogeneous free mode and controlled resolved-symbol limit only. |
+| 3. Live variable background | Passed for a prepared family | Exact nonuniform occupied history and full two-field force bridge; no generic formation or stability. |
+| 4. Eikonal residual | Partial | Exact centered tangent, reciprocal area correction, clock links and site phase connection; no uniform two-scale coupled phase residual. |
+| 5. Hamilton–Jacobi and rays | Open | Frozen eigenbranches are diagnostics, not live characteristics. |
+| 6. Interpretation and audit | Open | No fixed-measured-scale or wave-built packet theorem; PR remains draft. |
+
+The first missing implication is a coupled, time-uniform estimate after retaining the site-clock connection as leading phase data. A proof must separate the native cell scale, the perturbation wavelength and the background-variation scale, then derive a characteristic equation and ray flow for an isolated branch of the exact time-dependent tangent. The current `R` family enlarges the background in native cells; it does not by itself refine the lattice at a fixed internally measured physical size.
 
 The next Stage 4 implications are an occupation-amplitude link, a one-step complex phase bound from the proved rate link, insertion of both live links into the reciprocal area residual, and a stability estimate over the stated time and physical-scale regime. Stages 5 and 6 remain open. No pointwise frozen symbol or positive diagonal gap is being promoted into a live Hamilton–Jacobi law.
 
