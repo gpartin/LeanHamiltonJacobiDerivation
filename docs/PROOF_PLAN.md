@@ -58,7 +58,9 @@ Local guarded preflight for the research branch rejects its dependency configura
 
 `slow_cosine_matter_rate_neighbor_bound` combines the occupation and χ-profile estimates to bound the actual action-selected local matter clock-rate difference by `25/(2R)` per C19 link. Its build and axiom audit passed on [run 53261853383](https://github.com/gpartin/LeanHamiltonJacobiDerivation/actions/runs/53261853383) at `73cb89a`. A rate link does not by itself bound the complex one-step phase or its accumulation over macroscopic time.
 
-A square-root matter-amplitude link at `3/R` is drafted using the established occupation floor `97`; it awaits hosted Lean verification. This would close only the amplitude part of `native_matter_clock_link`, not its phase-shear term.
+The square-root matter-amplitude link at `3/R` uses the established occupation floor `97`; it passed build and axiom audit on [run 53263042872](https://github.com/gpartin/LeanHamiltonJacobiDerivation/actions/runs/53263042872) at `7dd29f3`. It closes only the amplitude part of `native_matter_clock_link`, not its phase-shear term.
+
+A native complex one-step phase bound is also drafted on the action-selected occupied rate band, using the centered recurrence itself and an explicit band for its square-root quadrature. It has not passed hosted Lean verification. Even a passing one-step bound will grow with the number of ticks in the current telescope estimate; this growth must be analyzed at the measured time scale before Stage 4 can pass.
 
 The next Stage 4 implications are an occupation-amplitude link, a one-step complex phase bound from the proved rate link, insertion of both live links into the reciprocal area residual, and a stability estimate over the stated time and physical-scale regime. Stages 5 and 6 remain open. No pointwise frozen symbol or positive diagonal gap is being promoted into a live Hamilton–Jacobi law.
 

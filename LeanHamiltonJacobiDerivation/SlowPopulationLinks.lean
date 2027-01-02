@@ -265,5 +265,82 @@ theorem slow_cosine_matter_amplitude_neighbor_bound (R : ℝ) (hR : 1 ≤ R)
     (by linarith [hj])).trans
       (slow_cosine_population_neighbor_bound R hR i d)
 
+private theorem centered_rate_lower_on_occupied_band (k : ℝ)
+    (hklo : 421 ≤ k) (hkhi : k ≤ 465) :
+    1 ≤ Stage1Native.V2.centeredPhaseRateSq (1 / 19) k := by
+  have hprod : 0 ≤ k * (465 - k) :=
+    mul_nonneg (by linarith) (by linarith)
+  have hform : Stage1Native.V2.centeredPhaseRateSq (1 / 19) k =
+      k * (1 - k / 1444) := by
+    norm_num [Stage1Native.V2.centeredPhaseRateSq]
+    ring
+  rw [hform]
+  nlinarith
+
+private theorem centered_rate_link_on_occupied_band (k l : ℝ)
+    (hklo : 421 ≤ k) (hkhi : k ≤ 465)
+    (hllo : 421 ≤ l) (hlhi : l ≤ 465) :
+    |Stage1Native.V2.centeredPhaseRateSq (1 / 19) k -
+      Stage1Native.V2.centeredPhaseRateSq (1 / 19) l| ≤ |k - l| := by
+  have heq :
+      Stage1Native.V2.centeredPhaseRateSq (1 / 19) k -
+        Stage1Native.V2.centeredPhaseRateSq (1 / 19) l =
+        (k - l) * (1 - (k + l) / 1444) := by
+    norm_num [Stage1Native.V2.centeredPhaseRateSq]
+    ring
+  have hfac0 : 0 ≤ 1 - (k + l) / 1444 := by
+    nlinarith
+  have hfac1 : 1 - (k + l) / 1444 ≤ 1 := by
+    nlinarith
+  rw [heq, abs_mul, abs_of_nonneg hfac0]
+  calc
+    |k - l| * (1 - (k + l) / 1444) ≤ |k - l| * 1 :=
+      mul_le_mul_of_nonneg_left hfac1 (abs_nonneg _)
+    _ = |k - l| := by ring
+
+/-- One native complex phase step is Lipschitz on the entire rate band
+selected by the exact occupied cosine profile. The constant is deliberately
+coarse; no continuum propagation claim follows from this local estimate. -/
+theorem native_phase_step_link_on_occupied_band (k l : ℝ)
+    (hklo : 421 ≤ k) (hkhi : k ≤ 465)
+    (hllo : 421 ≤ l) (hlhi : l ≤ 465) :
+    ‖Stage1Native.V2.harmonicPhaseStep (1 / 19) k -
+      Stage1Native.V2.harmonicPhaseStep (1 / 19) l‖ ≤ 2 * |k - l| := by
+  let rk := Stage1Native.V2.centeredPhaseRateSq (1 / 19) k
+  let rl := Stage1Native.V2.centeredPhaseRateSq (1 / 19) l
+  have hrk : 1 ≤ rk := centered_rate_lower_on_occupied_band k hklo hkhi
+  have hrl : 1 ≤ rl := centered_rate_lower_on_occupied_band l hllo hlhi
+  have hrate : |rk - rl| ≤ |k - l| :=
+    centered_rate_link_on_occupied_band k l hklo hkhi hllo hlhi
+  have hre :
+      (Stage1Native.V2.harmonicPhaseStep (1 / 19) k -
+        Stage1Native.V2.harmonicPhaseStep (1 / 19) l).re =
+        -(k - l) / 722 := by
+    simp [Stage1Native.V2.harmonicPhaseStep]
+    ring
+  have him :
+      (Stage1Native.V2.harmonicPhaseStep (1 / 19) k -
+        Stage1Native.V2.harmonicPhaseStep (1 / 19) l).im =
+        (Real.sqrt rk - Real.sqrt rl) / 19 := by
+    simp [Stage1Native.V2.harmonicPhaseStep, rk, rl]
+    ring
+  have hreal : |-(k - l) / 722| ≤ |k - l| := by
+    rw [abs_div, abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 722)]
+    nlinarith [abs_nonneg (k - l)]
+  have himag : |(Real.sqrt rk - Real.sqrt rl) / 19| ≤ |k - l| := by
+    rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 19)]
+    have hs := sqrt_link_le_original_link hrk hrl
+    nlinarith [abs_nonneg (rk - rl), abs_nonneg (k - l)]
+  calc
+    _ ≤ |(Stage1Native.V2.harmonicPhaseStep (1 / 19) k -
+          Stage1Native.V2.harmonicPhaseStep (1 / 19) l).re| +
+        |(Stage1Native.V2.harmonicPhaseStep (1 / 19) k -
+          Stage1Native.V2.harmonicPhaseStep (1 / 19) l).im| :=
+        Complex.norm_le_abs_re_add_abs_im _
+    _ = |-(k - l) / 722| +
+        |(Real.sqrt rk - Real.sqrt rl) / 19| := by rw [hre, him]
+    _ ≤ |k - l| + |k - l| := add_le_add hreal himag
+    _ = 2 * |k - l| := by ring
+
 end
 end LeanHamiltonJacobi
