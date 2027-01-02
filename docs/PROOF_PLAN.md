@@ -31,6 +31,6 @@ Claim boundary: a conditional phase law does not prove wave-packet motion, sourc
 
 ## Current status
 
-Stages 1 and 2 pass within their stated uniform-background scope at owner commit `09c9137ce338e851870f2d58fd03484950c0c2ba` ([hosted build and axiom audit](https://github.com/gpartin/LeanHamiltonJacobiDerivation/actions/runs/53217717329)). Stage 2 reuses the pinned Dirac provider; it is an application and compatibility check, not a new derivation of the uniform dispersion. Stages 3–6 remain open.
+Stages 1 and 2 pass within their stated uniform-background scope on owner main at `aebe997f8336745f3b76f07878b929f73d66cee8`. Stage 2 reuses the pinned Dirac provider; it is an application and compatibility check, not a new derivation of the uniform dispersion. The Stage 3 subgate `LiveChiBackground` passes at research commit `fed2bd8105b88abb17c12b181422c2b6f07faf93` ([hosted build and axiom audit](https://github.com/gpartin/LeanHamiltonJacobiDerivation/actions/runs/53221127667)): Ψ = 0 is preserved by one exact full two-field step for arbitrary spatial χ profiles. This does not supply a nonzero Ψ background, a controlled slowly varying history, or its tangent. Stages 3–6 remain open.
 
 The local guarded build is blocked because the shared C19Core checkout currently sits at a different revision from this project's reviewed `8a93eee2` pin. It has not been switched or reset; hosted CI verifies the exact published source instead.
