@@ -78,7 +78,11 @@ The connection-defect norm identity and finite-tick `25n/R` bound passed build a
 
 An exact four-link loop identity for the clock-derived connection passed the [hosted Lean build and proof audit](https://github.com/gpartin/LeanHamiltonJacobiDerivation/actions/runs/53268803210). Neighboring phase comparisons telescope around a closed loop. This checks that the exposed phase factor is a pure site-clock comparison rather than an inserted independent gauge curvature; it does not eliminate the time-dependent phase gradient needed by Stage 4.
 
-A further draft estimates the connection's change from one native tick to the next by `25/R`, even though its value after `n` ticks may differ from one by `25n/R`. This separates a slowly changing coefficient from a uniformly small coefficient and gives a concrete input for a future coupled adiabatic or energy estimate. It awaits hosted verification.
+A further theorem estimates the connection's change from one native tick to the next by `25/R`, even though its value after `n` ticks may differ from one by `25n/R`. This separates a slowly changing coefficient from a uniformly small coefficient. The exact statement passed the [hosted Lean build and proof audit](https://github.com/gpartin/LeanHamiltonJacobiDerivation/actions/runs/53269402260) at `53afb38`.
+
+Proof discovery for the next operator-level gate found `slow_cosine_phase_connection_tick_drift` in this owner branch at `53afb38`, together with the native stencil weight calculation in `LiveTransverseResidual.live_spectral_product_residual_bound` from the same owner tree. The first is a single-link clock comparison; the second bounds a different variable-coefficient product residual. The missing implication is a uniform bound for the full co-rotating C19 correction's change per tick, with an explicit perturbation-amplitude hypothesis. Prove that implication in this repository and compile its application against the pinned native imports; it is not yet a two-field energy or adiabatic theorem.
+
+`CoRotatingOperatorDrift` drafts that operator-level bound as `48·25·U/R` for neighbor amplitudes at most `U`. It remains subject to hosted compilation and axiom audit. Even if verified, this controls coefficient drift on a fixed perturbation, not the evolution of that perturbation.
 
 ## Current stage verdict
 
