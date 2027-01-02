@@ -82,5 +82,52 @@ theorem slow_cosine_exact_phase_connection
     (slowCosineMatterPhase R n) u i
     (slow_cosine_matter_phase_unit R hR n i)
 
+/-- A unit carrier's native link factor differs from one by exactly the
+ordinary norm difference between its values at the two sites. -/
+theorem unit_connection_defect_norm {zi zj : ℂ} (hz : ‖zi‖ = 1) :
+    ‖1 - star zi * zj‖ = ‖zi - zj‖ := by
+  have hsq : Complex.normSq zi = 1 := by
+    rw [Complex.normSq_eq_norm_sq, hz]
+    norm_num
+  have hunit : star zi * zi = 1 := by
+    simpa [mul_comm, hsq] using Complex.mul_conj zi
+  rw [show 1 - star zi * zj = star zi * (zi - zj) by
+    rw [mul_sub, hunit]]
+  rw [norm_mul, norm_star, hz, one_mul]
+
+/-- The exact occupied connection has an explicit finite-tick link bound.
+It is not uniformly small when the number of ticks scales with `R`. -/
+theorem slow_cosine_phase_connection_defect_bound
+    (R : ℝ) (hR : 1 ≤ R) (n : ℕ) (i : Site)
+    (d : LeanDirac.C19Neighbor) :
+    ‖1 - star (slowCosineMatterPhase R n i) *
+      slowCosineMatterPhase R n (asDiracGeometry.neighbor i d)‖ ≤
+        25 * (n : ℝ) / R := by
+  let j := asDiracGeometry.neighbor i d
+  let k (x : Site) := slowCosineProfile R x ^ 2 +
+    supportedPopulation 100 (slowCosineProfile R) x
+  let step (x : Site) := Stage1Native.V2.harmonicPhaseStep (1 / 19) (k x)
+  have hsafe := supported_population_safe_band (slowCosineProfile R)
+    (slow_cosine_band R) (slow_cosine_radial_bound R hR)
+  have hi : ‖step i‖ = 1 :=
+    native_phase_step_unit (1 / 19) (k i) (hsafe.2.2 i)
+  have hj : ‖step j‖ = 1 :=
+    native_phase_step_unit (1 / 19) (k j) (hsafe.2.2 j)
+  have hphase : ‖step i - step j‖ ≤ 25 / R :=
+    slow_cosine_matter_phase_neighbor_bound R hR i d
+  have hpow : ‖slowCosineMatterPhase R n i‖ = 1 := by
+    change ‖(step i) ^ n‖ = 1
+    rw [norm_pow, hi, one_pow]
+  change ‖1 - star ((step i) ^ n) * (step j) ^ n‖ ≤
+    25 * (n : ℝ) / R
+  calc
+    _ = ‖(step i) ^ n - (step j) ^ n‖ :=
+      unit_connection_defect_norm hpow
+    _ ≤ (n : ℝ) * ‖step i - step j‖ :=
+      unit_phase_power_error hi hj n
+    _ ≤ (n : ℝ) * (25 / R) :=
+      mul_le_mul_of_nonneg_left hphase (Nat.cast_nonneg n)
+    _ = 25 * (n : ℝ) / R := by ring
+
 end
 end LeanHamiltonJacobi

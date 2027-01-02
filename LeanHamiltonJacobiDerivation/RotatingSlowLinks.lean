@@ -61,7 +61,7 @@ theorem native_phase_step_unit (dt k : ℝ)
 /- The telescope is the same elementary unit-phase estimate used by
 `C19Airy.phase_power_error` (LeanAiryDerivation `4edef5aa3b`). We keep the
 proof local because that package brings an unrelated packet dependency. -/
-private theorem unit_phase_power_error {z w : ℂ}
+theorem unit_phase_power_error {z w : ℂ}
     (hz : ‖z‖ = 1) (hw : ‖w‖ = 1) (n : ℕ) :
     ‖z ^ n - w ^ n‖ ≤ (n : ℝ) * ‖z - w‖ := by
   induction n with
