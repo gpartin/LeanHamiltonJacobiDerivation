@@ -55,17 +55,6 @@ def weakMatterNativeForce (R : ℝ) (A B : ℕ → Site → ℂ)
       (fun j => weakCosineMatterPhase R n j * A n j)
       (fun j => weakChiPhase n * B n j)) i).1 0
 
-private theorem generic_carrier_residual (phase h k raw now force framed source : ℂ)
-    (htime : star phase * raw + h ^ 2 * k * now = framed)
-    (hforce : star phase * force = -k * now + source) :
-    framed - h ^ 2 * source =
-      star phase * (raw - h ^ 2 * force) := by
-  calc
-    framed - h ^ 2 * source =
-        star phase * raw + h ^ 2 * k * now - h ^ 2 * source := by rw [← htime]
-    _ = star phase * raw - h ^ 2 * (star phase * force) := by rw [hforce]; ring
-    _ = star phase * (raw - h ^ 2 * force) := by ring
-
 /-- The complete native matter residual equals the residual of its
 co-rotating envelope, including the exact neighbor clock connection and
 the reciprocal χ perturbation. No packet bounds are assumed. -/
@@ -102,11 +91,6 @@ theorem weak_matter_full_frame_residual (R : ℝ) (hR : 1 ≤ R)
       -k * A (n + 1) i -
         ((weakCosineProfile R i : ℂ) / 361) * E := by
     exact hf
-  have hres := generic_carrier_residual phase h k
-    (weakMatterRawTime R A n i) (A (n + 1) i)
-    (weakMatterNativeForce R A B (n + 1) i)
-    (weakMatterFrameTime R A n i)
-    (-((weakCosineProfile R i : ℂ) / 361) * E) htime hforce
   have hh : h ^ 2 = (((1 / 19 : ℝ) ^ 2 : ℝ) : ℂ) := by
     dsimp [h]
     push_cast
@@ -117,9 +101,16 @@ theorem weak_matter_full_frame_residual (R : ℝ) (hR : 1 ≤ R)
     star phase * (weakMatterRawTime R A n i -
       h ^ 2 * weakMatterNativeForce R A B (n + 1) i)
   calc
-    _ = weakMatterFrameTime R A n i -
-        h ^ 2 * (-((weakCosineProfile R i : ℂ) / 361) * E) := by ring
-    _ = _ := hres
+    _ = star phase * weakMatterRawTime R A n i +
+        h ^ 2 * k * A (n + 1) i +
+        h ^ 2 * ((weakCosineProfile R i : ℂ) / 361) * E := by
+      rw [← htime]
+      ring
+    _ = star phase * weakMatterRawTime R A n i -
+        h ^ 2 * (star phase * weakMatterNativeForce R A B (n + 1) i) := by
+      rw [hforce]
+      ring
+    _ = _ := by ring
 
 def weakChiRawTime (B : ℕ → Site → ℂ) (n : ℕ) (i : Site) : ℂ :=
   weakChiPhase (n + 2) * B (n + 2) i -
@@ -192,10 +183,6 @@ theorem weak_chi_full_frame_residual (R : ℝ) (hR : 1 ≤ R)
       push_cast
       ring]
     exact hf
-  have hres := generic_carrier_residual y h k
-    (weakChiRawTime B n i) (B (n + 1) i)
-    (weakChiNativeForce R A B (n + 1) i)
-    (weakChiFrameTime B n i) source htime hforce
   have hh : h ^ 2 = (((1 / 19 : ℝ) ^ 2 : ℝ) : ℂ) := by
     dsimp [h]
     push_cast
@@ -206,10 +193,16 @@ theorem weak_chi_full_frame_residual (R : ℝ) (hR : 1 ≤ R)
     star y * (weakChiRawTime B n i -
       h ^ 2 * weakChiNativeForce R A B (n + 1) i)
   calc
-    _ = weakChiFrameTime B n i - h ^ 2 * source := by
+    _ = star y * weakChiRawTime B n i +
+        h ^ 2 * k * B (n + 1) i - h ^ 2 * source := by
+      rw [← htime]
       dsimp [source]
       ring
-    _ = _ := hres
+    _ = star y * weakChiRawTime B n i -
+        h ^ 2 * (star y * weakChiNativeForce R A B (n + 1) i) := by
+      rw [hforce]
+      ring
+    _ = _ := by ring
 
 end
 end LeanHamiltonJacobi
