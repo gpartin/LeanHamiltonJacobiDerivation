@@ -78,6 +78,7 @@ import LeanHamiltonJacobiDerivation.SlowPopulationLinks
 #print axioms LeanHamiltonJacobi.transverse_spatial_symbol_determinant
 #print axioms LeanHamiltonJacobi.weak_chi_centered_time_split
 #print axioms LeanHamiltonJacobi.weak_matter_full_frame_residual
+#print axioms LeanHamiltonJacobi.weak_chi_full_frame_residual
 #print axioms LeanHamiltonJacobi.live_spectral_product_residual
 #print axioms LeanHamiltonJacobi.live_transverse_area_residual
 #print axioms LeanHamiltonJacobi.live_spectral_product_residual_bound

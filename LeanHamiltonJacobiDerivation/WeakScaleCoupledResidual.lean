@@ -81,9 +81,16 @@ theorem weak_matter_full_frame_residual (R : ℝ) (hR : 1 ≤ R)
   let E := weakFramedArea R (n + 1) (A (n + 1)) (B (n + 1)) i
   have ht := weak_cosine_centered_time_split R hR n i
     (A n i) (A (n + 1) i) (A (n + 2) i)
+  have hcoef : h ^ 2 * k =
+      (((1 / 19 : ℝ) ^ 2 * (weakCosineProfile R i ^ 2 +
+        supportedPopulation 100 (weakCosineProfile R) i) : ℝ) : ℂ) := by
+    dsimp [h, k]
+    push_cast
+    ring
   have htime : star phase * weakMatterRawTime R A n i +
       h ^ 2 * k * A (n + 1) i = weakMatterFrameTime R A n i := by
-    convert ht using 1 <;> push_cast <;> ring
+    rw [hcoef]
+    simpa only [phase, weakMatterRawTime, weakMatterFrameTime] using ht
   have hf := weak_matter_force_in_frame R hR (n + 1)
     (A (n + 1)) (B (n + 1)) i
   have hforce : star phase * weakMatterNativeForce R A B (n + 1) i =
@@ -95,7 +102,109 @@ theorem weak_matter_full_frame_residual (R : ℝ) (hR : 1 ≤ R)
     (weakMatterNativeForce R A B (n + 1) i)
     (weakMatterFrameTime R A n i)
     (-((weakCosineProfile R i : ℂ) / 361) * E) htime hforce
-  convert hres using 1 <;> push_cast <;> ring
+  have hh : h ^ 2 = (((1 / 19 : ℝ) ^ 2 : ℝ) : ℂ) := by
+    dsimp [h]
+    push_cast
+    ring
+  rw [← hh]
+  change weakMatterFrameTime R A n i +
+      h ^ 2 * ((weakCosineProfile R i : ℂ) / 361) * E =
+    star phase * (weakMatterRawTime R A n i -
+      h ^ 2 * weakMatterNativeForce R A B (n + 1) i)
+  calc
+    _ = weakMatterFrameTime R A n i -
+        h ^ 2 * (-((weakCosineProfile R i : ℂ) / 361) * E) := by ring
+    _ = _ := hres
+
+def weakChiRawTime (B : ℕ → Site → ℂ) (n : ℕ) (i : Site) : ℂ :=
+  weakChiPhase (n + 2) * B (n + 2) i -
+    2 * weakChiPhase (n + 1) * B (n + 1) i +
+    weakChiPhase n * B n i
+
+def weakChiFrameTime (B : ℕ → Site → ℂ) (n : ℕ) (i : Site) : ℂ :=
+  let z := Stage1Native.V2.harmonicPhaseStep (1 / 19) 100
+  ((z.re : ℝ) : ℂ) *
+    (B (n + 2) i - 2 * B (n + 1) i + B n i) +
+    (((z.im : ℝ) : ℂ) * Complex.I) *
+      (B (n + 2) i - B n i)
+
+def weakChiNativeForce (R : ℝ) (A B : ℕ → Site → ℂ)
+    (n : ℕ) (i : Site) : ℂ :=
+  (LeanWeakForce.fullForceTangent asDiracGeometry
+    (alignedLayer (weakCosineMatterCarrier R n)
+      (weakCosineChiCarrier R n))
+    (alignedTransverseDirection
+      (fun j => weakCosineMatterPhase R n j * A n j)
+      (fun j => weakChiPhase n * B n j)) i).2 0
+
+/-- The reciprocal χ native residual in its own clock frame. Its radial
+onsite mismatch, area response, and independent C19 spring all remain
+visible. The mismatch has the inverse-cubic bound proved earlier. -/
+theorem weak_chi_full_frame_residual (R : ℝ) (hR : 1 ≤ R)
+    (A B : ℕ → Site → ℂ) (n : ℕ) (i : Site) :
+    weakChiFrameTime B n i +
+      (((1 / 19 : ℝ) ^ 2 : ℝ) : ℂ) *
+        (((supportedPopulation 100 (weakCosineProfile R) i +
+          calibrationWell (weakCosineProfile R i ^ 2) - 100 : ℝ) : ℂ)) *
+        B (n + 1) i -
+      (((1 / 19 : ℝ) ^ 2 : ℝ) : ℂ) *
+        ((Real.sqrt (supportedPopulation 100 (weakCosineProfile R) i) : ℂ) / 361) *
+        weakFramedArea R (n + 1) (A (n + 1)) (B (n + 1)) i -
+      (((1 / 19 : ℝ) ^ 2 : ℝ) : ℂ) *
+        spectralRulerForce asDiracGeometry (B (n + 1)) i =
+      star (weakChiPhase (n + 1)) *
+        (weakChiRawTime B n i -
+          (((1 / 19 : ℝ) ^ 2 : ℝ) : ℂ) *
+            weakChiNativeForce R A B (n + 1) i) := by
+  let h : ℂ := ((1 / 19 : ℝ) : ℂ)
+  let k : ℂ := (100 : ℂ)
+  let y := weakChiPhase (n + 1)
+  let f := weakCosineProfile R i
+  let q := supportedPopulation 100 (weakCosineProfile R) i
+  let E := weakFramedArea R (n + 1) (A (n + 1)) (B (n + 1)) i
+  let spring := spectralRulerForce asDiracGeometry (B (n + 1)) i
+  let δ : ℂ := ((q + calibrationWell (f ^ 2) - 100 : ℝ) : ℂ)
+  let source := -δ * B (n + 1) i +
+    ((Real.sqrt q : ℂ) / 361) * E + spring
+  have ht := weak_chi_centered_time_split n
+    (B n i) (B (n + 1) i) (B (n + 2) i)
+  have hcoef : h ^ 2 * k = (((1 / 19 : ℝ) ^ 2 * 100 : ℝ) : ℂ) := by
+    dsimp [h, k]
+    push_cast
+    ring
+  have htime : star y * weakChiRawTime B n i +
+      h ^ 2 * k * B (n + 1) i = weakChiFrameTime B n i := by
+    rw [hcoef]
+    simpa only [y, weakChiRawTime, weakChiFrameTime] using ht
+  have hf := weak_chi_force_in_frame R hR (n + 1)
+    (A (n + 1)) (B (n + 1)) i
+  have hforce : star y * weakChiNativeForce R A B (n + 1) i =
+      -k * B (n + 1) i + source := by
+    rw [show -k * B (n + 1) i + source =
+      -(((q + calibrationWell (f ^ 2) : ℝ) : ℂ)) *
+        B (n + 1) i + ((Real.sqrt q : ℂ) / 361) * E + spring by
+      dsimp [source, δ, k]
+      push_cast
+      ring]
+    exact hf
+  have hres := generic_carrier_residual y h k
+    (weakChiRawTime B n i) (B (n + 1) i)
+    (weakChiNativeForce R A B (n + 1) i)
+    (weakChiFrameTime B n i) source htime hforce
+  have hh : h ^ 2 = (((1 / 19 : ℝ) ^ 2 : ℝ) : ℂ) := by
+    dsimp [h]
+    push_cast
+    ring
+  rw [← hh]
+  change weakChiFrameTime B n i + h ^ 2 * δ * B (n + 1) i -
+      h ^ 2 * ((Real.sqrt q : ℂ) / 361) * E - h ^ 2 * spring =
+    star y * (weakChiRawTime B n i -
+      h ^ 2 * weakChiNativeForce R A B (n + 1) i)
+  calc
+    _ = weakChiFrameTime B n i - h ^ 2 * source := by
+      dsimp [source]
+      ring
+    _ = _ := hres
 
 end
 end LeanHamiltonJacobi
