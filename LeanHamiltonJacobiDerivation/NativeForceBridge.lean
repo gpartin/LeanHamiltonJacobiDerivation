@@ -12,7 +12,7 @@ This connects the two source encodings without changing their native action.
 namespace LeanHamiltonJacobi
 
 open Stage1Native Stage1Native.SharedAction
-open C19Core.CoarseGraining LeanDirac
+open C19Core.CoarseGraining
 
 noncomputable section
 
@@ -60,7 +60,7 @@ theorem native_vector_stencil_matter_component (v : VectorLayer Site)
         (2 * LeanDirac.c19Weight d : ℝ) •
           ((v (asDiracGeometry.neighbor i d)).1 k - (v i).1 k) := by
   let eval : SiteVector →L[ℝ] ℂ := (ContinuousLinearMap.proj k).comp
-    (ContinuousLinearMap.fst ℝ C3 C3)
+    (ContinuousLinearMap.fst ℝ LeanDirac.C3 LeanDirac.C3)
   change eval (vectorStencil asDiracGeometry v i) = _
   simp [vectorStencil, map_sum, eval, Complex.real_smul]
 
@@ -71,7 +71,7 @@ theorem native_vector_stencil_regulator_component (v : VectorLayer Site)
         (2 * LeanDirac.c19Weight d : ℝ) •
           ((v (asDiracGeometry.neighbor i d)).2 k - (v i).2 k) := by
   let eval : SiteVector →L[ℝ] ℂ := (ContinuousLinearMap.proj k).comp
-    (ContinuousLinearMap.snd ℝ C3 C3)
+    (ContinuousLinearMap.snd ℝ LeanDirac.C3 LeanDirac.C3)
   change eval (vectorStencil asDiracGeometry v i) = _
   simp [vectorStencil, map_sum, eval, Complex.real_smul]
 
