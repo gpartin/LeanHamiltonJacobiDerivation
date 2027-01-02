@@ -7,6 +7,7 @@ import LeanHamiltonJacobiDerivation.LiveOccupiedProfile
 import LeanHamiltonJacobiDerivation.OccupiedFullTangent
 import LeanHamiltonJacobiDerivation.VariableStencilResidual
 import LeanHamiltonJacobiDerivation.NativeForceBridge
+import LeanHamiltonJacobiDerivation.OccupiedSlowProfileSafety
 
 #print axioms LeanHamiltonJacobi.native_rate_squared_nonnegative
 #print axioms LeanHamiltonJacobi.native_characteristic_error
@@ -30,3 +31,5 @@ import LeanHamiltonJacobiDerivation.NativeForceBridge
 #print axioms LeanHamiltonJacobi.variable_c19_product_residual
 #print axioms LeanHamiltonJacobi.variable_c19_residual_bound
 #print axioms LeanHamiltonJacobi.doubled_stencil_is_negative_laplacian
+#print axioms LeanHamiltonJacobi.supported_population_safe_band
+#print axioms LeanHamiltonJacobi.safe_band_exact_step

@@ -7,3 +7,4 @@ import LeanHamiltonJacobiDerivation.LiveOccupiedProfile
 import LeanHamiltonJacobiDerivation.OccupiedFullTangent
 import LeanHamiltonJacobiDerivation.VariableStencilResidual
 import LeanHamiltonJacobiDerivation.NativeForceBridge
+import LeanHamiltonJacobiDerivation.OccupiedSlowProfileSafety

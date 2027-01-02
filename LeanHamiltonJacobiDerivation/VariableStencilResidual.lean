@@ -32,7 +32,7 @@ C19 links vary slowly. The constant 24 is the sum of the native face and edge
 weights, not a fitted continuum coefficient. -/
 theorem variable_c19_residual_bound (g : C19Lattice Site)
     (c u : Site → ℂ) (i : Site) (δ U : ℝ)
-    (hδ : 0 ≤ δ) (hU : 0 ≤ U)
+    (hδ : 0 ≤ δ) (_hU : 0 ≤ U)
     (hc : ∀ d : C19Neighbor,
       ‖c i - c (g.neighbor i d)‖ ≤ δ)
     (hu : ∀ d : C19Neighbor,

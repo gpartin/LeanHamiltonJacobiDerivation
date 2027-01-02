@@ -37,6 +37,7 @@ theorem doubled_stencil_is_negative_laplacian (f : Site → ℂ) (i : Site) :
   intro d _
   simp only [asDiracGeometry, Complex.real_smul]
   rw [native_weight_agrees]
+  push_cast
   ring
 
 end
