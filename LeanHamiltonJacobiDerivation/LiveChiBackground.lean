@@ -32,10 +32,15 @@ theorem chiOnly_matter_gradient_zero (c : SharedAction.CubicSite → C3)
   have hW : W (chiOnly c) = fun _ => 0 := by
     funext y
     exact chiOnly_area_zero c y
+  have hLap : areaLap (chiOnly c) x = 0 := by
+    change lap (W (chiOnly c)) x = 0
+    rw [hW]
+    funext j
+    simp [lap, scalarC19Laplacian]
   funext j
   fin_cases j <;>
-    simp [gradP, matterGradient, chiOnly, areaLap, lap, hW,
-      scalarC19Laplacian, c3Add, c3ScaleReal, adj]
+    simp [gradP, matterGradient, chiOnly, hLap,
+      c3Add, c3ScaleReal, adj]
 
 /-- The full exact step preserves Ψ = 0 while χ freely follows its own
 nonlinear restoring and C19 spring dynamics. -/
@@ -43,7 +48,10 @@ theorem chiOnly_next_matter_zero (h : ℝ)
     (a b : SharedAction.CubicSite → C3) :
     (next h (chiOnly a) (chiOnly b)).psi = fun _ => 0 := by
   funext x j
-  simp [next, advance, chiOnly, chiOnly_matter_gradient_zero]
+  change 2 * (0 : ℂ) - 0 - (h : ℂ) ^ 2 *
+    gradP (chiOnly b) x j = 0
+  rw [chiOnly_matter_gradient_zero b x]
+  ring
 
 /-- The same update satisfies the canonical Euler–Lagrange step for every
 input profile, including spatially varying profiles. -/
