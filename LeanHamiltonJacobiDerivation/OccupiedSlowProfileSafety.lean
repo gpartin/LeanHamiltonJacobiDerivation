@@ -15,18 +15,14 @@ open LeanEinstein.V37WeakSourceBalance
 
 noncomputable section
 
-/-- A narrow positive χ band and a modest C19 curvature ensure that the
-action-derived matter population is nonnegative and both native centered
-phase factors are admissible. -/
-theorem supported_population_safe_band (f : Site → ℝ)
+/-- The exact radial balance selects an occupied matter population in this
+range from the χ profile and its C19 curvature; the bound is not a chosen
+background coupling. -/
+theorem supported_population_bounds (f : Site → ℝ)
     (hf : ∀ i, 18 ≤ f i ∧ f i ≤ 19)
-    (hL : ∀ i, |radialLaplacian infiniteGeometry f i| ≤ 4) :
-    (∀ i, 0 ≤ supportedPopulation 100 f i) ∧
-    0 ≤ Stage1Native.V2.centeredPhaseRateSq (1 / 19) 100 ∧
-    (∀ i, 0 ≤ Stage1Native.V2.centeredPhaseRateSq (1 / 19)
-      (f i ^ 2 + supportedPopulation 100 f i)) := by
-  have bounds (i : Site) :
-      97 ≤ supportedPopulation 100 f i ∧
+    (hL : ∀ i, |radialLaplacian infiniteGeometry f i| ≤ 4)
+    (i : Site) :
+    97 ≤ supportedPopulation 100 f i ∧
       supportedPopulation 100 f i ≤ 104 := by
     obtain ⟨flo, fhi⟩ := hf i
     have fpos : 0 < f i := by linarith
@@ -52,6 +48,21 @@ theorem supported_population_safe_band (f : Site → ℝ)
       ring
     rw [form]
     constructor <;> linarith
+
+/-- A narrow positive χ band and a modest C19 curvature ensure that the
+action-derived matter population is nonnegative and both native centered
+phase factors are admissible. -/
+theorem supported_population_safe_band (f : Site → ℝ)
+    (hf : ∀ i, 18 ≤ f i ∧ f i ≤ 19)
+    (hL : ∀ i, |radialLaplacian infiniteGeometry f i| ≤ 4) :
+    (∀ i, 0 ≤ supportedPopulation 100 f i) ∧
+    0 ≤ Stage1Native.V2.centeredPhaseRateSq (1 / 19) 100 ∧
+    (∀ i, 0 ≤ Stage1Native.V2.centeredPhaseRateSq (1 / 19)
+      (f i ^ 2 + supportedPopulation 100 f i)) := by
+  have bounds (i : Site) :
+      97 ≤ supportedPopulation 100 f i ∧
+      supportedPopulation 100 f i ≤ 104 :=
+    supported_population_bounds f hf hL i
   refine ⟨(fun i => le_trans (by norm_num) (bounds i).1), ?_, ?_⟩
   · norm_num [Stage1Native.V2.centeredPhaseRateSq]
   · intro i

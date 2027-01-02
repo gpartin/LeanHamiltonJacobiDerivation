@@ -54,6 +54,8 @@ import LeanHamiltonJacobiDerivation.CoupledTransverseSymbol
 #print axioms LeanHamiltonJacobi.aligned_matter_mode_symbol
 #print axioms LeanHamiltonJacobi.aligned_regulator_mode_symbol
 #print axioms LeanHamiltonJacobi.frozen_transverse_diagonal_gap
+#print axioms LeanHamiltonJacobi.supported_population_bounds
+#print axioms LeanHamiltonJacobi.slow_cosine_frozen_diagonal_gap
 #print axioms LeanHamiltonJacobi.supported_population_safe_band
 #print axioms LeanHamiltonJacobi.safe_band_exact_step
 #print axioms LeanHamiltonJacobi.slow_cosine_exact_occupied_step

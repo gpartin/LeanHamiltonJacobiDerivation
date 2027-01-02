@@ -1,4 +1,5 @@
 import LeanHamiltonJacobiDerivation.AlignedTransverseChannels
+import LeanHamiltonJacobiDerivation.OccupiedSlowFamily
 
 /-!
 # Action-derived frozen two-channel transverse symbol
@@ -82,6 +83,35 @@ theorem frozen_transverse_diagonal_gap (x q W L : ℝ)
   have hprod : 0 ≤ (x - 361 - q) * (L - 1) :=
     mul_nonneg_of_nonpos_of_nonpos ha hb
   nlinarith
+
+/-- The conditional algebraic gap applies to the actual action-balanced
+occupied cosine family at every site and every resolved symbol `0 ≤ L ≤ 1`.
+This remains a frozen-coefficient statement, not a live phase theorem. -/
+theorem slow_cosine_frozen_diagonal_gap (R : ℝ) (hR : 1 ≤ R)
+    (i : Site) (L : ℝ) (hLlo : 0 ≤ L) (hLhi : L ≤ 1) :
+    323 <
+      (slowCosineProfile R i ^ 2 +
+        supportedPopulation 100 (slowCosineProfile R) i +
+        slowCosineProfile R i ^ 2 * L / 361) -
+      (supportedPopulation 100 (slowCosineProfile R) i +
+        calibrationWell (slowCosineProfile R i ^ 2) +
+        (1 + supportedPopulation 100 (slowCosineProfile R) i / 361) * L) := by
+  obtain ⟨hflo, hfhi⟩ := slow_cosine_band R i
+  obtain ⟨hplo, hphi⟩ := supported_population_bounds
+    (slowCosineProfile R) (slow_cosine_band R)
+    (slow_cosine_radial_bound R hR) i
+  have hx : slowCosineProfile R i ^ 2 - 361 ≤ 0 := by nlinarith
+  have hx4 : 0 ≤ (slowCosineProfile R i ^ 2 - 361) ^ 4 := by positivity
+  have hx5 : (slowCosineProfile R i ^ 2 - 361) ^ 5 ≤ 0 := by
+    calc
+      _ = (slowCosineProfile R i ^ 2 - 361) *
+          (slowCosineProfile R i ^ 2 - 361) ^ 4 := by ring
+      _ ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hx hx4
+  have hw : calibrationWell (slowCosineProfile R i ^ 2) ≤ 0 := by
+    unfold calibrationWell
+    exact div_nonpos_of_nonpos_of_nonneg (by nlinarith only [hx5]) (by norm_num)
+  exact frozen_transverse_diagonal_gap _ _ _ L
+    (by nlinarith) (by nlinarith) (by linarith) hphi hw hLlo hLhi
 
 end
 end LeanHamiltonJacobi
