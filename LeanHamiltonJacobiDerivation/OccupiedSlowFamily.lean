@@ -130,10 +130,12 @@ theorem slow_cosine_population_radial_correction (R : ℝ) (hR : 1 ≤ R)
   rw [habs]
   apply (div_le_iff₀ hfpos).2
   have hnum : 12 * |radialLaplacian infiniteGeometry
-      (slowCosineProfile R) i| ≤ 12 / R := by nlinarith [hlap]
+      (slowCosineProfile R) i| ≤ 12 / R := by
+    convert mul_le_mul_of_nonneg_left hlap (by norm_num : (0 : ℝ) ≤ 12)
+      using 1 <;> ring
   have hden : 12 / R ≤ slowCosineProfile R i / R :=
     div_le_div_of_nonneg_right (by linarith) hRpos.le
-  linarith
+  convert le_trans hnum hden using 1 <;> ring
 
 /-- The exact occupied matter population differs from the local restoring
 well evaluation only by the controlled native radial response. -/
