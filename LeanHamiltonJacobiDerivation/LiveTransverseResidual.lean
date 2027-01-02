@@ -55,5 +55,54 @@ theorem live_transverse_area_residual (g : LeanDirac.C19Lattice Site)
     live_spectral_product_residual g c a i]
   ring
 
+/-- The doubled native stencil has total neighbor weight 48. This bounds
+one exact variable-coefficient correction without freezing the background. -/
+theorem live_spectral_product_residual_bound (g : LeanDirac.C19Lattice Site)
+    (c u : Site → ℂ) (i : Site) (δ U : ℝ)
+    (hδ : 0 ≤ δ) (_hU : 0 ≤ U)
+    (hc : ∀ d : LeanDirac.C19Neighbor,
+      ‖c i - c (g.neighbor i d)‖ ≤ δ)
+    (hu : ∀ d : LeanDirac.C19Neighbor,
+      ‖u (g.neighbor i d)‖ ≤ U) :
+    ‖spectralRulerForce g (fun j => c j * u j) i -
+      c i * spectralRulerForce g u i‖ ≤ 48 * δ * U := by
+  have heq : spectralRulerForce g (fun j => c j * u j) i -
+      c i * spectralRulerForce g u i =
+      -(∑ d : LeanDirac.C19Neighbor,
+        ((2 * LeanDirac.c19Weight d : ℝ) : ℂ) *
+          (c i - c (g.neighbor i d)) * u (g.neighbor i d)) := by
+    rw [live_spectral_product_residual]
+    ring
+  rw [heq, norm_neg]
+  calc
+    ‖∑ d : LeanDirac.C19Neighbor,
+        ((2 * LeanDirac.c19Weight d : ℝ) : ℂ) *
+          (c i - c (g.neighbor i d)) * u (g.neighbor i d)‖ ≤
+      ∑ d : LeanDirac.C19Neighbor,
+        ‖((2 * LeanDirac.c19Weight d : ℝ) : ℂ) *
+          (c i - c (g.neighbor i d)) * u (g.neighbor i d)‖ :=
+        norm_sum_le _ _
+    _ ≤ ∑ d : LeanDirac.C19Neighbor,
+        (2 * LeanDirac.c19Weight d) * δ * U := by
+      apply Finset.sum_le_sum
+      intro d _
+      rw [norm_mul, norm_mul]
+      have hw : 0 ≤ LeanDirac.c19Weight d := by
+        unfold LeanDirac.c19Weight
+        split <;> norm_num
+      have h2w : 0 ≤ 2 * LeanDirac.c19Weight d := by positivity
+      rw [show ‖((2 * LeanDirac.c19Weight d : ℝ) : ℂ)‖ =
+          2 * LeanDirac.c19Weight d by
+        simp [Complex.norm_real, abs_of_nonneg h2w]]
+      gcongr
+      · exact hc d
+      · exact hu d
+    _ = 48 * δ * U := by
+      rw [← Finset.sum_mul, ← Finset.sum_mul]
+      have hs : (∑ d : LeanDirac.C19Neighbor,
+          2 * LeanDirac.c19Weight d) = (48 : ℝ) := by
+        norm_num [LeanDirac.c19Weight, Fin.sum_univ_succ]
+      rw [hs]
+
 end
 end LeanHamiltonJacobi
