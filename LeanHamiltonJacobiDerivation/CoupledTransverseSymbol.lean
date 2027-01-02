@@ -66,5 +66,22 @@ theorem aligned_regulator_mode_symbol (g : LeanDirac.C19Lattice Site)
   push_cast
   ring
 
+/-- The action-derived frozen transverse diagonal rates stay separated on
+the occupied slow-profile band at resolved long wavelength. The bounds on
+`x` and `q` are the χ density and matter occupation ranges of that family;
+this algebraic result does not assert stability of its rotating history. -/
+theorem frozen_transverse_diagonal_gap (x q W L : ℝ)
+    (hxlo : 324 ≤ x) (hxhi : x ≤ 361)
+    (hqlo : 0 ≤ q) (hqhi : q ≤ 104) (hW : W ≤ 0)
+    (hLlo : 0 ≤ L) (hLhi : L ≤ 1) :
+    323 < (x + q + x * L / 361) -
+      (q + W + (1 + q / 361) * L) := by
+  have ha : x - 361 - q ≤ 0 := by linarith
+  have hab : -141 ≤ x - 361 - q := by linarith
+  have hb : L - 1 ≤ 0 := by linarith
+  have hprod : 0 ≤ (x - 361 - q) * (L - 1) :=
+    mul_nonneg_of_nonpos_of_nonpos ha hb
+  nlinarith
+
 end
 end LeanHamiltonJacobi
